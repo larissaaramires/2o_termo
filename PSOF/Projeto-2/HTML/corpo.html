@@ -38,7 +38,7 @@
                     <section class="navbar-nav ms-auto">
                         <a href="#inicio" class="nav-link active">Início</a>
                         <a href="#ordens" class="nav-link">Ordens</a>
-                        <a href="#" class="nav-link">Agenda</a>
+                        <a href="#agenda" class="nav-link">Agenda</a>
                         <a href="#" class="nav-link">Clientes</a>
                         <a href="#" class="nav-link">Veículos</a>
                         <a href="#" class="nav-link">Peças</a>
@@ -56,7 +56,7 @@
 
         <section class="inicio" id="inicio">
             <section class="titulo">
-                <h2>Olá, funcionário!</h2>
+                <h1>Olá, funcionário!</h1>
                 <p>Resumo das atividades da oficina hoje</p>
             </section>
 
@@ -94,34 +94,76 @@
         <hr>
 
         <section class="ordens" id="ordens">
-            <h1>Confira as movimentações e pedidos da oficina.</h1>
-            <h2>Pedidos recentes</h2>
+            <section class="titulo">
+                <h1>Ordens de Serviço</h1>
+                <p>Confira as movimentações e pedidos da oficina.</p>
+            </section>
             
-            <article class="pedido">
-                <h3 class="m-4">Pedido #20</h3>
-                <p class="m-4">
-                    Troca de óleo e filtro do motor  <span class="badge text-bg-danger">Pendente</span>
-                </p>
-            </article>
+            <section class="pedidos">
+                <h2>Pedidos recentes</h2>
+                <article class="pedido">
+                    <h3 class="m-4">Pedido #20</h3>
+                    <p class="m-4">
+                        Troca de óleo e filtro do motor  <span class="badge text-bg-danger">Pendente</span>
+                    </p>
+                </article>
             
-            <article class="pedido">
-                <h3 class="m-4">Pedido #19</h3>
-                <p class="m-4">
-                    Troca da bomba de água  <span class="badge text-bg-success">Entregue</span>
-                </p>
-            </article>
+                <article class="pedido">
+                    <h3 class="m-4">Pedido #19</h3>
+                    <p class="m-4">
+                        Troca da bomba de água  <span class="badge text-bg-success">Entregue</span>
+                    </p>
+                </article>
             
-            <article class="pedido"> 
-                <h3 class="m-4">Pedido #18</h3>
-                <p class="m-4">
-                    Diagnóstico do sistema elétrico  <span class="badge text-bg-warning">Em andamento</span>
-                </p>
-            </article>
-           
+                <article class="pedido"> 
+                    <h3 class="m-4">Pedido #18</h3>
+                    <p class="m-4">
+                        Diagnóstico do sistema elétrico  <span class="badge text-bg-warning">Em andamento</span>
+                    </p>
+                </article>
+            </section>
+            
             <br>
+
             <button>
                 <a href="./todasOrdens.html">Ver todas as ordens de serviço</a>
             </button>
+        </section>
+
+        <hr>
+
+        <section class="agenda" id="agenda">
+            <section class="titulo">
+                <h1>Agenda</h1>
+                <p>Compromissos do dia</p>
+            </section>
+
+            <section class="horarios">
+                <article class="horario">
+                    <h2 class="m-4">08:00</h2>
+                    <h3 class="m-4">Troca de óleo</h3>
+                    <p class="m-4">
+                        Cliente: Alexandre Vieira  <span class="badge text-bg-danger">Concluído</span>
+                    </p>
+                </article>
+            
+                <article class="horario">
+                    <h2 class="m-4">10:00</h2>
+                    <h3 class="m-4">Alinhamento de rodas</h3>
+                    <p class="m-4">
+                        Cliente: Beatriz Ramos <span class="badge text-bg-success">Em andamento</span>
+                    </p>
+                </article>
+            
+                <article class="pedido"> 
+                    <h2 class="m-4">14:00</h2>
+                    <h3 class="m-4">Revisão do veículo</h3>
+                    <p class="m-4">
+                        Cliente: Renato Coeho  <span class="badge text-bg-warning">Agendado</span>
+                    </p>
+                </article>
+            </section>
+           
         </section>
 
     </main>

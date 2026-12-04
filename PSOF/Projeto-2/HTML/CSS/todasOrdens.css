@@ -24,6 +24,7 @@ body {
     --Laranja: #FF8000;
     --Laranja-Escuro: #D35400;
     --Laranja-Muito-Escuro: #923a00;
+    --Laranja-Preto: #532201;
 }
 
 /* ÁREA DOS PEDIDOS */
@@ -78,7 +79,9 @@ body {
 
 /* STATUS */
 
-.status {
+.pendente,
+.andamento,
+.entregue {
     position: absolute;
     right: 30px;
     top: -5px;
@@ -94,23 +97,39 @@ body {
 /* PENDENTE */
 
 .pendente {
-    background-color: var(--Laranja-Muito-Escuro);
-    color: white;
+    background: linear-gradient(
+        135deg,
+        var(--Laranja-Muito-Escuro),
+        var(--Laranja-Preto)
+    ) !important;
+
+    color: var(--Branco) !important;
 }
 
-/* ENTREGUE */
+/* Entregue */
 
 .entregue {
-    background-color: #355E3B;
-    color: white;
+    background: linear-gradient(
+        135deg,
+        #355E3B,
+        #27452D
+    ) !important;
+
+    color: var(--Branco) !important;
 }
 
-/* EM ANDAMENTO */
+/* Em andamento */
 
 .andamento {
-    background-color: var(--Laranja);
-    color: white;
+    background: linear-gradient(
+        135deg,
+        var(--Laranja),
+        var(--Laranja-Escuro)
+    ) !important;
+
+    color: var(--Branco) !important;
 }
+
 
 /* EFEITO AO PASSAR O MOUSE */
 

@@ -102,7 +102,8 @@ body {
 
 /* INÍCIO */
 
-.inicio {
+.inicio,
+.ordens {
     max-width: 1200px;
     margin: 60px auto;
     padding: 0 30px;
@@ -112,7 +113,7 @@ body {
     margin-bottom: 35px;
 }
 
-.titulo h2 {
+.titulo h1 {
     font-size: 32px;
     margin-bottom: 8px;
     color: var(--Branco);
@@ -172,8 +173,6 @@ body {
 }
 
 
-/* LINHA */
-
 hr {
     max-width: 1140px;
     margin: 70px auto 0;
@@ -182,28 +181,13 @@ hr {
 }
 
 
-/* =========================
-   PEDIDOS / ORDENS
-========================= */
-
-.ordens {
-    max-width: 1140px;
-    margin: 50px auto 80px;
-    padding: 0 30px;
-}
-
 /* Texto acima dos pedidos */
 
-.ordens > h1 {
-    color: var(--Branco);
-    font-size: 22px;
-    font-weight: normal;
-    margin-bottom: 45px;
-}
+
 
 /* Título Pedidos recentes */
 
-.ordens > h2 {
+.ordens h2 {
     background: linear-gradient(
         145deg,
         var(--Grafite-Claro),
