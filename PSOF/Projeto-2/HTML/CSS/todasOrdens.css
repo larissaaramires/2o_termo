@@ -11,6 +11,24 @@ body {
     color: white;
 }
 
+:root {
+    --Preto: #0B0B0B;
+    --Preto-Suave: #121212;
+    --Grafite: #252525;
+    --Grafite-Claro: #303030;
+    --Cinza-Escuro: #454545;
+    --Cinza-Médio: #808080;
+    --Cinza-Claro: #D9D9D9;
+    --Branco-Gelo: #F5F5F5;
+    --Branco: #FFFFFF;
+    --Laranja: #FF8000;
+    --Laranja-Escuro: #D35400;
+    --Laranja-Muito-Escuro: #923a00;
+    --Laranja-Preto: #532201;
+    --Laranja-Avermelhado: #e64b00;
+}
+
+
 .cabecalho {
     width: 100%;
 }
@@ -31,8 +49,8 @@ body {
 }
 
 .container img {
-    width: 80px;
-    height: 80px;
+    width: 100px;
+    height: 100px;
     object-fit: contain;
 }
 
@@ -200,6 +218,39 @@ body {
 
 .pedido:hover h2 {
     color: var(--Laranja);
+}
+
+.container button {
+    width: 16%;
+    padding: 15px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(
+        90deg,
+        var(--Laranja),
+        var(--Laranja-Avermelhado)
+    );
+    color: var(--Branco);
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.container button:hover {
+    background: linear-gradient(
+        90deg,
+        var(--Laranja-Escuro),
+        var(--Laranja-Muito-Escuro)
+    );
+}
+
+.container button a {
+    color: var(--Branco);
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: bold;
 }
 
 /* CELULAR */

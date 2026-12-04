@@ -356,27 +356,19 @@ hr {
 .agenda button,
 .cliente button {
     width: 100%;
-
     padding: 16px;
-
     margin-top: 20px;
-
     border: none;
     border-radius: 30px;
-
     background: linear-gradient(
         90deg,
         var(--Laranja),
         var(--Laranja-Avermelhado)
     );
-
     color: var(--Branco);
-
     font-size: 17px;
     font-weight: bold;
-
     cursor: pointer;
-
     transition: 0.3s;
 }
 
