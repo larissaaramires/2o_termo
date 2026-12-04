@@ -37,7 +37,7 @@
                 <section class="collapse navbar-collapse" id="menuPrincipal">
                     <section class="navbar-nav ms-auto">
                         <a href="#inicio" class="nav-link active">Início</a>
-                        <a href="#ordens" class="nav-link">Ordens</a>
+                        <a href="#ordens" class="nav-link" class="ordem">Ordens</a>
                         <a href="#agenda" class="nav-link">Agenda</a>
                         <a href="#" class="nav-link">Clientes</a>
                         <a href="#" class="nav-link">Veículos</a>
@@ -135,36 +135,70 @@
         <section class="agenda" id="agenda">
             <section class="titulo">
                 <h1>Agenda</h1>
-                <p>Compromissos do dia</p>
+                <p>Confira seus horários abaixo</p>
             </section>
 
             <section class="horarios">
+                <h2>Compromissos do dia</h2>
                 <article class="horario">
-                    <h2 class="m-4">08:00</h2>
-                    <h3 class="m-4">Troca de óleo</h3>
+                    <h3 class="m-4">08:00</h3>
+                    <h4 class="m-4">Troca de óleo</h4>
                     <p class="m-4">
-                        Cliente: Alexandre Vieira  <span class="badge text-bg-danger">Concluído</span>
+                        Cliente: Henrique Martins  <span class="badge text-bg-success">Concluído</span>
                     </p>
                 </article>
             
                 <article class="horario">
-                    <h2 class="m-4">10:00</h2>
-                    <h3 class="m-4">Alinhamento de rodas</h3>
+                    <h3 class="m-4">10:00</h3>
+                    <h4 class="m-4">Alinhamento de rodas</h4>
                     <p class="m-4">
-                        Cliente: Beatriz Ramos <span class="badge text-bg-success">Em andamento</span>
+                        Cliente: Mariana Gomes <span class="badge text-bg-warning">Em andamento</span>
                     </p>
                 </article>
             
-                <article class="pedido"> 
-                    <h2 class="m-4">14:00</h2>
-                    <h3 class="m-4">Revisão do veículo</h3>
+                <article class="horario"> 
+                    <h3 class="m-4">14:00</h3>
+                    <h4 class="m-4">Revisão do veículo</h4>
                     <p class="m-4">
-                        Cliente: Renato Coeho  <span class="badge text-bg-warning">Agendado</span>
+                        Cliente: Thiago Lopes  <span class="badge text-bg-danger">Agendado</span>
                     </p>
                 </article>
             </section>
-           
+
+            <br>
+
+            <button>
+                <a href="#">+ ADICONAR COMPROMISSO</a>
+            </button>
+
         </section>
+
+        <hr>
+
+        <section class="cliente" id="cliente">
+            <section class="titulo">
+                <h1>Clientes</h1>
+                <p>Deseja encontrar um cliente? Pesquise abaixo.</p>
+            </section>
+
+             <nav class="barra-pesquisa">
+                <label for="cliente">Pesquisar cliente</label>
+                <br><br>
+                <input
+                    type="text"
+                    id="cliente"
+                    placeholder="Digite o nome ou CPF do cliente..."
+                >
+            </nav>
+            
+            <br>
+
+            <button>
+                <a href="#">+ CADASTRAR NOVO CLIENTE</a>
+            </button>
+        </section>
+
+        
 
     </main>
 

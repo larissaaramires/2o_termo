@@ -11,6 +11,70 @@ body {
     color: white;
 }
 
+.cabecalho {
+    width: 100%;
+}
+
+.navbar {
+    width: 100%;
+    background-color: var(--Preto-Suave) !important;
+    border-bottom: 2px solid var(--Laranja-Preto);
+}
+
+.container {
+    padding: 15px 30px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.container img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+.logo h1 {
+    margin: 0;
+    font-size: 36px;
+    color: var(--Branco);
+}
+
+.logo h1 span {
+    color: var(--Laranja);
+}
+
+.logo p {
+    margin: 3px 0 0;
+    color: var(--Cinza-Claro);
+    font-size: 16px;
+}
+
+
+/* MENU */
+
+.navbar-nav {
+    gap: 5px;
+}
+
+.nav-link {
+    font-size: 15px;
+    padding: 10px 12px !important;
+    color: var(--Cinza-Claro) !important;
+    border-radius: 6px;
+}
+
+.nav-link:hover {
+    color: var(--Branco) !important;
+    background-color: var(--Laranja-Preto);
+}
+
+.ordem {
+    color: var(--Laranja) !important;
+}
+
 /* CORES */
 
 :root {
@@ -99,10 +163,9 @@ body {
 .pendente {
     background: linear-gradient(
         135deg,
-        var(--Laranja-Muito-Escuro),
-        var(--Laranja-Preto)
+        #b41616,
+        #690c0c
     ) !important;
-
     color: var(--Branco) !important;
 }
 
@@ -111,10 +174,9 @@ body {
 .entregue {
     background: linear-gradient(
         135deg,
-        #355E3B,
+        #44774b,
         #27452D
     ) !important;
-
     color: var(--Branco) !important;
 }
 
@@ -123,10 +185,9 @@ body {
 .andamento {
     background: linear-gradient(
         135deg,
-        var(--Laranja),
-        var(--Laranja-Escuro)
+        #ee550f,
+        #a83c0a
     ) !important;
-
     color: var(--Branco) !important;
 }
 
