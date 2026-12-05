@@ -1,14 +1,13 @@
+
+/* =========================
+   CONFIGURAÇÕES GERAIS
+========================= */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     font-family: Arial, sans-serif;
-}
-
-body {
-    min-height: 100vh;
-    background: #0B0B0B;
-    color: white;
 }
 
 :root {
@@ -29,6 +28,22 @@ body {
 }
 
 
+/* =========================
+   PÁGINA
+========================= */
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(120deg, var(--Preto), #242424);
+    color: var(--Branco);
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   CABEÇALHO
+========================= */
+
 .cabecalho {
     width: 100%;
 }
@@ -37,6 +52,7 @@ body {
     width: 100%;
     background-color: var(--Preto-Suave) !important;
     border-bottom: 2px solid var(--Laranja-Preto);
+    padding: 0;
 }
 
 .container {
@@ -46,6 +62,7 @@ body {
 .logo {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
 }
 
 .container img {
@@ -71,110 +88,237 @@ body {
 }
 
 
-/* MENU */
+/* =========================
+   BOTÃO VOLTAR
+========================= */
 
-.navbar-nav {
-    gap: 5px;
+.navbar .container button {
+    width: auto;
+    padding: 15px 25px;
+    margin: 0;
+
+    border: none;
+    border-radius: 30px;
+
+    background: linear-gradient(
+        90deg,
+        var(--Laranja),
+        var(--Laranja-Avermelhado)
+    );
+
+    color: var(--Branco);
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
 }
 
-.nav-link {
-    font-size: 15px;
-    padding: 10px 12px !important;
-    color: var(--Cinza-Claro) !important;
-    border-radius: 6px;
+.navbar .container button:hover {
+    background: linear-gradient(
+        90deg,
+        var(--Laranja-Escuro),
+        var(--Laranja-Muito-Escuro)
+    );
 }
 
-.nav-link:hover {
-    color: var(--Branco) !important;
-    background-color: var(--Laranja-Preto);
+.navbar .container button a {
+    color: var(--Branco);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
 }
 
-.ordem {
-    color: var(--Laranja) !important;
-}
 
-/* CORES */
-
-:root {
-    --Preto: #0B0B0B;
-    --Grafite: #252525;
-    --Cinza-Escuro: #454545;
-    --Cinza-Médio: #808080;
-    --Cinza-Claro: #D9D9D9;
-    --Branco: #FFFFFF;
-
-    --Laranja: #FF8000;
-    --Laranja-Escuro: #D35400;
-    --Laranja-Muito-Escuro: #923a00;
-    --Laranja-Preto: #532201;
-}
-
-/* ÁREA DOS PEDIDOS */
+/* =========================
+   ÁREA DOS PEDIDOS
+========================= */
 
 .pedidos {
-    width: 100%;
-    max-width: 920px;
-    margin: 20px auto;
+    width: calc(100% - 60px);
+    max-width: 1200px;
+
+    margin: 60px auto;
+
     background-color: var(--Grafite);
+    border: 1px solid var(--Cinza-Escuro);
     border-radius: 10px;
     overflow: hidden;
-    border: 1px solid #303030;
 }
 
-/* TÍTULO */
 
-.pedidos h1 {
-    padding: 22px 30px;
-    color: var(--Laranja);
-    background-color: #252525;
+/* =========================
+   TOPO E PESQUISA
+========================= */
+
+.topo-pedidos {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+
+    width: 100%;
+    padding: 20px 30px;
+
+    background: linear-gradient(
+        145deg,
+        var(--Grafite-Claro),
+        var(--Grafite)
+    );
+
     border-bottom: 2px solid var(--Laranja);
 }
 
-/* CADA PEDIDO */
+.topo-pedidos h1 {
+    margin: 0;
+    padding: 10px 0;
+
+    color: var(--Laranja);
+    font-size: 32px;
+    font-weight: normal;
+
+    background: transparent;
+    border: none;
+
+    white-space: nowrap;
+}
+
+
+/* =========================
+   BARRA DE PESQUISA
+========================= */
+
+.pesquisa-pedidos {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 350px;
+    max-width: 100%;
+    height: 48px;
+
+    padding: 0 15px;
+
+    background-color: var(--Preto-Suave);
+    border: 1px solid var(--Cinza-Escuro);
+    border-radius: 8px;
+
+    transition: 0.3s;
+}
+
+.pesquisa-pedidos:focus-within {
+    border-color: var(--Laranja);
+    box-shadow: 0 0 0 3px rgba(255, 128, 0, 0.10);
+}
+
+.pesquisa-pedidos input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: var(--Branco);
+
+    font-size: 15px;
+}
+
+.pesquisa-pedidos input::placeholder {
+    color: var(--Cinza-Médio);
+}
+
+.pesquisa-pedidos span {
+    flex-shrink: 0;
+    color: var(--Laranja);
+    font-size: 23px;
+}
+
+
+/* =========================
+   CADA PEDIDO
+========================= */
 
 .pedido {
-    background-color: #252525;
+    display: block;
+
+    background: linear-gradient(
+        145deg,
+        var(--Grafite-Claro),
+        var(--Grafite)
+    );
+
     border-bottom: 1px solid var(--Cinza-Escuro);
+    transition: 0.3s;
 }
 
 .pedido:last-child {
     border-bottom: none;
 }
 
+
 /* NÚMERO DO PEDIDO */
 
 .pedido h2 {
+    margin: 0;
+
     font-size: 20px;
     padding: 20px 30px 8px;
+
     color: var(--Branco);
+    overflow-wrap: anywhere;
 }
 
-/* DESCRIÇÃO */
+
+/* =========================
+   DESCRIÇÃO
+========================= */
 
 .pedido p {
-    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin: 0;
     padding: 0 30px 20px;
+
     color: var(--Cinza-Claro);
     font-size: 16px;
-    min-height: 35px;
+    min-height: 45px;
 }
 
-/* STATUS */
+
+/* =========================
+   STATUS
+========================= */
 
 .pendente,
 .andamento,
 .entregue {
-    position: absolute;
-    right: 30px;
-    top: -5px;
+    position: static;
 
-    padding: 8px 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    margin-left: auto;
+
+    padding: 9px 15px;
 
     border-radius: 20px;
 
-    font-size: 12px;
+    font-size: 13px;
     font-weight: bold;
+
+    white-space: nowrap;
 }
+
 
 /* PENDENTE */
 
@@ -184,10 +328,12 @@ body {
         #b41616,
         #690c0c
     ) !important;
+
     color: var(--Branco) !important;
 }
 
-/* Entregue */
+
+/* ENTREGUE */
 
 .entregue {
     background: linear-gradient(
@@ -195,10 +341,12 @@ body {
         #44774b,
         #27452D
     ) !important;
+
     color: var(--Branco) !important;
 }
 
-/* Em andamento */
+
+/* EM ANDAMENTO */
 
 .andamento {
     background: linear-gradient(
@@ -206,145 +354,130 @@ body {
         #ee550f,
         #a83c0a
     ) !important;
+
     color: var(--Branco) !important;
 }
 
 
-/* EFEITO AO PASSAR O MOUSE */
+/* =========================
+   EFEITO AO PASSAR O MOUSE
+========================= */
 
 .pedido:hover {
-    background-color: #2B2B2B;
+    background: linear-gradient(
+        145deg,
+        #353535,
+        #292929
+    );
 }
 
 .pedido:hover h2 {
     color: var(--Laranja);
 }
 
-.container button {
-    width: 16%;
-    padding: 15px;
-    margin-top: 20px;
-    border: none;
-    border-radius: 30px;
-    background: linear-gradient(
-        90deg,
-        var(--Laranja),
-        var(--Laranja-Avermelhado)
-    );
-    color: var(--Branco);
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
+
+/* =========================
+   TABLETS
+========================= */
+
+@media (max-width: 900px) {
+
+    .topo-pedidos {
+        gap: 15px;
+        padding: 20px 25px;
+    }
+
+    .topo-pedidos h1 {
+        font-size: 28px;
+    }
+
+    .pesquisa-pedidos {
+        width: 300px;
+    }
+
 }
 
-.container button:hover {
-    background: linear-gradient(
-        90deg,
-        var(--Laranja-Escuro),
-        var(--Laranja-Muito-Escuro)
-    );
-}
 
-.container button a {
-    color: var(--Branco);
-    text-decoration: none;
-    font-size: 17px;
-    font-weight: bold;
-}
-
-/* TOPO E PESQUISA */
-
-.topo-pedidos {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 0 30px;
-    background-color: var(--Grafite);
-    border-bottom: 2px solid var(--Laranja);
-}
-
-.topo-pedidos h1 {
-    padding: 22px 0;
-    margin: 0;
-    color: var(--Laranja);
-    background: transparent;
-    border: none;
-    font-size: 32px;
-}
-
-/* BARRA DE PESQUISA */
-
-.pesquisa-pedidos {
-    display: flex;
-    align-items: center;
-    width: 320px;
-    height: 45px;
-    padding: 0 15px;
-    background-color: var(--Preto-Suave);
-    border: 1px solid var(--Cinza-Escuro);
-    border-radius: 8px;
-    transition: 0.3s;
-}
-
-.pesquisa-pedidos:focus-within {
-    border-color: var(--Laranja);
-}
-
-.pesquisa-pedidos input {
-    width: 100%;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: var(--Branco);
-    font-size: 14px;
-}
-
-.pesquisa-pedidos input::placeholder {
-    color: var(--Cinza-Médio);
-}
-
-.pesquisa-pedidos span {
-    color: var(--Laranja);
-    font-size: 25px;
-}
-
-/* CELULAR */
+/* =========================
+   CELULARES
+========================= */
 
 @media (max-width: 600px) {
+
+    /* CABEÇALHO */
+
+    .container {
+        padding: 10px 20px;
+    }
+
+    .logo {
+        gap: 5px;
+    }
+
+    .container img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .logo h1 {
+        font-size: 27px;
+    }
+
+    .logo p {
+        font-size: 12px;
+    }
+
+
+    /* BOTÃO VOLTAR */
+
+    .navbar .container button {
+        padding: 10px 13px;
+    }
+
+    .navbar .container button a {
+        font-size: 12px;
+    }
+
+
+    /* ÁREA DOS PEDIDOS */
+
+    .pedidos {
+        width: calc(100% - 40px);
+        margin: 40px auto 60px;
+        border-radius: 10px;
+    }
+
+
+    /* TOPO */
 
     .topo-pedidos {
         flex-direction: column;
         align-items: stretch;
-        padding: 15px 20px;
-        gap: 10px;
+
+        gap: 15px;
+        padding: 20px;
     }
 
     .topo-pedidos h1 {
-        font-size: 23px;
-        padding: 5px 0;
+        font-size: 27px;
+        padding: 0;
+        white-space: normal;
     }
+
+
+    /* PESQUISA */
 
     .pesquisa-pedidos {
         width: 100%;
+        height: 50px;
     }
 
-}
-
-/* CELULAR */
-
-@media (max-width: 600px) {
-
-    .pedidos {
-        margin: 10px;
-        width: auto;
+    .pesquisa-pedidos input {
+        font-size: 14px;
     }
 
-    .pedidos > h1 {
-        font-size: 21px;
-        padding: 20px;
-    }
+
+    /* PEDIDOS */
 
     .pedido h2 {
         font-size: 18px;
@@ -352,16 +485,103 @@ body {
     }
 
     .pedido p {
-        padding: 0 20px 18px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+
+        gap: 10px;
+
+        padding: 5px 20px 18px;
         font-size: 14px;
-        padding-right: 130px;
     }
 
-    .status {
-        right: 20px;
-        top: -5px;
-        padding: 7px 10px;
+
+    /* DESCRIÇÃO DO SERVIÇO */
+
+    .pedido p > span:first-child {
+        min-width: 0;
+    }
+
+
+    /* STATUS */
+
+    .pendente,
+    .andamento,
+    .entregue {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        margin-left: auto;
+        flex-shrink: 0;
+
+        padding: 8px 12px;
         font-size: 11px;
+        white-space: nowrap;
+    }
+
+}
+
+
+/* =========================
+   CELULARES PEQUENOS
+========================= */
+
+@media (max-width: 380px) {
+
+    .container {
+        padding: 10px;
+    }
+
+    .container img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .logo h1 {
+        font-size: 20px;
+    }
+
+    .logo p {
+        font-size: 11px;
+    }
+
+    .navbar .container button {
+        padding: 9px 10px;
+    }
+
+    .navbar .container button a {
+        font-size: 11px;
+    }
+
+    .pedidos {
+        width: calc(100% - 24px);
+    }
+
+    .topo-pedidos {
+        padding: 15px;
+    }
+
+    .topo-pedidos h1 {
+        font-size: 23px;
+    }
+
+    .pedido h2 {
+        font-size: 16px;
+    }
+
+    .pedido p {
+        font-size: 12px;
+        gap: 6px;
+    }
+
+    .pendente,
+    .andamento,
+    .entregue {
+        font-size: 10px;
+        padding: 7px 9px;
     }
 
 }

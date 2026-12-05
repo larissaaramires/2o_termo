@@ -1,4 +1,8 @@
-```css
+
+/* =========================
+   CONFIGURAÇÕES GERAIS
+========================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -24,16 +28,26 @@
 }
 
 
-/* PÁGINA */
+/* =========================
+   PÁGINA
+========================= */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 30px;
+}
 
 body {
     min-height: 100vh;
     background: linear-gradient(120deg, var(--Preto), #242424);
     color: var(--Branco);
+    overflow-x: hidden;
 }
 
 
-/* CABEÇALHO */
+/* =========================
+   CABEÇALHO
+========================= */
 
 .cabecalho {
     width: 100%;
@@ -52,6 +66,7 @@ body {
 .logo {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
 }
 
 .container img {
@@ -77,7 +92,9 @@ body {
 }
 
 
-/* MENU */
+/* =========================
+   MENU
+========================= */
 
 .navbar-nav {
     gap: 5px;
@@ -88,6 +105,7 @@ body {
     padding: 10px 12px !important;
     color: var(--Cinza-Claro) !important;
     border-radius: 6px;
+    transition: 0.3s;
 }
 
 .nav-link:hover {
@@ -100,15 +118,26 @@ body {
 }
 
 
-/* INÍCIO */
+/* =========================
+   SEÇÕES PRINCIPAIS
+========================= */
 
 .inicio,
 .ordens,
-.agenda {
+.agenda,
+.cliente,
+.veiculos,
+.pecas,
+.servicos,
+.historicos {
+    width: 100%;
     max-width: 1200px;
     margin: 60px auto;
     padding: 0 30px;
 }
+
+
+/* TÍTULOS */
 
 .titulo {
     margin-bottom: 35px;
@@ -123,10 +152,13 @@ body {
 .titulo p {
     color: var(--Cinza-Médio);
     font-size: 17px;
+    line-height: 1.5;
 }
 
 
-/* CARDS */
+/* =========================
+   CARDS INICIAIS
+========================= */
 
 .cards {
     display: grid;
@@ -135,46 +167,101 @@ body {
     border: none;
 }
 
+
+/* =========================
+   CARDS DE PEÇAS E SERVIÇOS
+========================= */
+
+.cards-pecas,
+.cards-servicos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    border: none;
+}
+
+
+/* ESTILO DOS CARDS */
+
 .card-1,
 .card-2,
 .card-3,
-.card-4 {
-    background: linear-gradient(145deg, var(--Grafite-Claro), var(--Grafite));
+.card-4,
+.card-5,
+.card-6,
+.card-7,
+.card-8 {
+    background: linear-gradient(
+        145deg,
+        var(--Grafite-Claro),
+        var(--Grafite)
+    );
+
     border-radius: 12px;
     padding: 25px;
+
     border: 1px solid var(--Cinza-Escuro);
     border-left: 5px solid var(--Laranja);
+
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
+
     transition: 0.3s;
 }
+
+
+/* HOVER DOS CARDS */
 
 .card-1:hover,
 .card-2:hover,
 .card-3:hover,
-.card-4:hover {
+.card-4:hover,
+.card-5:hover,
+.card-6:hover,
+.card-7:hover,
+.card-8:hover {
     transform: translateY(-5px);
     border-color: var(--Laranja-Escuro);
 }
 
+
+/* NÚMEROS */
+
 .card-1 h3,
 .card-2 h3,
 .card-3 h3,
-.card-4 h3 {
+.card-4 h3,
+.card-5 h3,
+.card-6 h3,
+.card-7 h3,
+.card-8 h3 {
     font-size: 35px;
     color: var(--Laranja);
     margin-bottom: 8px;
 }
 
+
+/* TEXTOS */
+
 .card-1 p,
 .card-2 p,
 .card-3 p,
-.card-4 p {
+.card-4 p,
+.card-5 p,
+.card-6 p,
+.card-7 p,
+.card-8 p {
     color: var(--Cinza-Claro);
     margin: 0;
+    font-size: 17px;
 }
 
 
+/* =========================
+   DIVISÓRIAS
+========================= */
+
 hr {
+    width: calc(100% - 60px);
     max-width: 1140px;
     margin: 70px auto 0;
     border-color: var(--Cinza-Escuro);
@@ -182,30 +269,33 @@ hr {
 }
 
 
-/* Texto acima dos pedidos */
-
-
-
-/* Título Pedidos recentes */
+/* =========================
+   TÍTULOS DOS PEDIDOS,
+   AGENDA E HISTÓRICO
+========================= */
 
 .ordens h2,
-.agenda h2 {
+.agenda h2,
+.historicos h2 {
     background: linear-gradient(
         145deg,
         var(--Grafite-Claro),
         var(--Grafite)
     );
+
     margin: 0;
     color: var(--Branco);
     padding: 20px 30px;
     font-size: 24px;
+
     border: 1px solid var(--Cinza-Escuro);
     border-bottom: 2px solid var(--Laranja);
     border-radius: 10px 10px 0 0;
 }
 
+
 /* =========================
-   CADA PEDIDO
+   PEDIDOS E AGENDA
 ========================= */
 
 .ordens .pedido,
@@ -215,20 +305,39 @@ hr {
         var(--Grafite-Claro),
         var(--Grafite)
     );
+
     border-left: 1px solid var(--Cinza-Escuro);
     border-right: 1px solid var(--Cinza-Escuro);
     border-bottom: 1px solid var(--Cinza-Escuro);
+
     transition: 0.3s;
 }
 
-/* Número do pedido */
+
+/* NÚMERO DO PEDIDO */
 
 .ordens .pedido h3 {
     background: transparent;
     color: var(--Branco);
+
     margin: 0 !important;
     padding: 20px 30px 5px;
+
     font-size: 20px;
+    border: none;
+}
+
+
+/* HORÁRIOS */
+
+.agenda .horario h3,
+.agenda .horario h4 {
+    background: transparent;
+    color: var(--Branco);
+
+    margin: 0 !important;
+    padding: 20px 30px 5px;
+
     border: none;
 }
 
@@ -236,28 +345,41 @@ hr {
     font-size: 25px;
 }
 
-.agenda .horario h3,
 .agenda .horario h4 {
-    background: transparent;
-    color: var(--Branco);
-    margin: 0 !important;
-    padding: 20px 30px 5px;
-    border: none;
+    font-size: 20px;
 }
 
-/* Descrição */
+
+/* =========================
+   DESCRIÇÕES DOS PEDIDOS
+   E DA AGENDA
+========================= */
 
 .ordens .pedido p,
 .agenda .horario p {
     background: transparent;
     color: var(--Cinza-Claro);
+
     margin: 0 !important;
     padding: 5px 30px 20px;
+
     border: none;
     min-height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    line-height: 1.5;
 }
 
-/* Efeito ao passar o mouse */
+
+/* =========================
+   EFEITO DOS PEDIDOS
+   E DA AGENDA
+========================= */
 
 .ordens .pedido:hover,
 .agenda .horario:hover {
@@ -273,20 +395,33 @@ hr {
     color: var(--Laranja);
 }
 
+
 /* =========================
    STATUS
 ========================= */
 
 .ordens .badge,
-.agenda .badge {
-    float: right;
+.agenda .badge,
+.historicos .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    float: none;
+    flex-shrink: 0;
+
     padding: 9px 15px;
+    margin-left: auto;
+
     border-radius: 20px;
     font-size: 13px;
     font-weight: bold;
+
+    white-space: nowrap;
 }
 
-/* Pendente */
+
+/* PENDENTE */
 
 .ordens .text-bg-danger,
 .horarios .text-bg-danger {
@@ -295,22 +430,27 @@ hr {
         #b41616,
         #690c0c
     ) !important;
+
     color: var(--Branco) !important;
 }
 
-/* Entregue */
+
+/* ENTREGUE / CONCLUÍDO */
 
 .ordens .text-bg-success,
-.horarios .text-bg-success {
+.horarios .text-bg-success,
+.historicos .text-bg-success {
     background: linear-gradient(
         135deg,
         #44774b,
         #27452D
     ) !important;
+
     color: var(--Branco) !important;
 }
 
-/* Em andamento */
+
+/* EM ANDAMENTO */
 
 .ordens .text-bg-warning,
 .horarios .text-bg-warning {
@@ -319,62 +459,149 @@ hr {
         #ee550f,
         #a83c0a
     ) !important;
+
     color: var(--Branco) !important;
 }
 
-.barra-pesquisa {
-    background-color: var(--Laranja-Escuro);
-    margin: 24px 2%;
-    padding: 5px 48px 42px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-.barra-pesquisa label {
-    padding: 20px;
-    font-size: 20px;
-    font-weight: bold;
-    color: #D9D9D9;
-}
-
-.barra-pesquisa input {
-    width: 100%;
-    height: 60px;
-    padding: 15px;
-    border: none;
-    background-color: var(--Cinza-Claro);
-    font-size: 18px;
-    outline: none;
-}
 
 /* =========================
-   BOTÃO
+   PESQUISA
+   CLIENTES, VEÍCULOS E PEÇAS
+========================= */
+
+.barra-pesquisa {
+    width: 100%;
+    margin: 24px 0;
+    padding: 25px 30px;
+
+    background: linear-gradient(
+        145deg,
+        var(--Grafite-Claro),
+        var(--Grafite)
+    );
+
+    border: 1px solid var(--Cinza-Escuro);
+    border-radius: 12px;
+}
+
+
+/* TÍTULO DA PESQUISA */
+
+.barra-pesquisa label {
+    display: block;
+    margin-bottom: 15px;
+
+    color: var(--Branco);
+    font-size: 17px;
+    font-weight: bold;
+}
+
+
+/* CAMPO DE PESQUISA */
+
+.campo-pesquisa {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    height: 55px;
+    padding: 0 18px;
+
+    background-color: var(--Preto-Suave);
+    border: 1px solid var(--Cinza-Escuro);
+    border-radius: 8px;
+
+    transition: 0.3s;
+}
+
+
+/* EFEITO AO CLICAR */
+
+.campo-pesquisa:focus-within {
+    border-color: var(--Laranja);
+    box-shadow: 0 0 0 3px rgba(255, 128, 0, 0.10);
+}
+
+
+/* INPUT */
+
+.campo-pesquisa input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: var(--Branco);
+
+    font-size: 15px;
+}
+
+.campo-pesquisa input::placeholder {
+    color: var(--Cinza-Médio);
+}
+
+
+/* ÍCONE */
+
+.icone-pesquisa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    color: var(--Laranja);
+    transition: 0.3s;
+}
+
+.campo-pesquisa:focus-within .icone-pesquisa {
+    transform: scale(1.1);
+}
+
+
+/* =========================
+   BOTÕES
 ========================= */
 
 .ordens button,
 .agenda button,
-.cliente button {
+.cliente button,
+.veiculos button,
+.pecas button,
+.servicos button {
     width: 100%;
     padding: 16px;
     margin-top: 20px;
+
     border: none;
     border-radius: 30px;
+
     background: linear-gradient(
         90deg,
         var(--Laranja),
         var(--Laranja-Avermelhado)
     );
+
     color: var(--Branco);
     font-size: 17px;
     font-weight: bold;
+
     cursor: pointer;
     transition: 0.3s;
 }
 
+
+/* HOVER DOS BOTÕES */
+
 .ordens button:hover,
 .agenda button:hover,
-.cliente button:hover {
+.cliente button:hover,
+.veiculos button:hover,
+.pecas button:hover,
+.servicos button:hover {
     background: linear-gradient(
         90deg,
         var(--Laranja-Escuro),
@@ -382,57 +609,193 @@ hr {
     );
 }
 
+
+/* LINKS DOS BOTÕES */
+
 .ordens button a,
 .agenda button a,
-.cliente button a {
+.cliente button a,
+.veiculos button a,
+.pecas button a,
+.servicos button a {
     color: var(--Branco);
     text-decoration: none;
+
     font-size: 17px;
     font-weight: bold;
 }
 
 
 /* =========================
-   CELULAR
+   HISTÓRICO
 ========================= */
 
-@media (max-width: 600px) {
+/* ÁREA DO HISTÓRICO */
 
-    .ordens {
-        margin: 40px auto 60px;
-        padding: 0 20px;
-    }
-
-    .ordens h1 {
-        font-size: 16px;
-        margin-bottom: 30px;
-    }
-
-    .ordens h2 {
-        font-size: 20px;
-        padding: 18px;
-    }
-
-    .ordens .pedido h3 {
-        font-size: 18px;
-        padding: 18px 20px 5px;
-    }
-
-    .ordens .pedido p {
-        padding: 5px 20px 18px;
-        padding-right: 130px;
-    }
-
-    .ordens .badge {
-        padding: 8px 10px;
-        font-size: 12px;
-    }
-
-    .ordens button {
-        margin-top: 30px;
-    }
-
+.historicos {
+    width: 100%;
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 30px;
 }
+
+
+/* SUBTÍTULO */
+
+.historicos .ultimasOrdens h2 {
+    background: linear-gradient(
+        145deg,
+        var(--Grafite-Claro),
+        var(--Grafite)
+    );
+
+    color: var(--Branco);
+    font-size: 24px;
+    padding: 20px 30px;
+    margin: 0;
+
+    border: 1px solid var(--Cinza-Escuro);
+    border-bottom: 2px solid var(--Laranja);
+    border-radius: 10px 10px 0 0;
+}
+
+
+/* CARDS DO HISTÓRICO */
+
+.historicos .historico {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+
+    padding: 22px 30px;
+
+    background: linear-gradient(
+        145deg,
+        var(--Grafite-Claro),
+        var(--Grafite)
+    );
+
+    border-left: 1px solid var(--Cinza-Escuro);
+    border-right: 1px solid var(--Cinza-Escuro);
+    border-bottom: 1px solid var(--Cinza-Escuro);
+
+    transition: 0.3s;
+}
+
+
+/* INFORMAÇÕES DO SERVIÇO */
+
+.historicos .informacoes-historico {
+    flex: 1;
+    min-width: 0;
+}
+
+.historicos .informacoes-historico h3 {
+    color: var(--Branco);
+    font-size: 20px;
+
+    margin: 0 0 10px !important;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+}
+
+.historicos .informacoes-historico p {
+    display: block;
+
+    color: var(--Cinza-Claro);
+    font-size: 15px;
+    line-height: 1.6;
+
+    margin: 0 !important;
+    padding: 0;
+
+    min-height: auto;
+    background: transparent;
+    border: none;
+}
+
+
+/* VALOR E STATUS */
+
+.historicos .detalhes-historico {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.historicos .detalhes-historico p {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 18px;
+
+    margin: 0 !important;
+    padding: 0;
+
+    min-height: auto;
+    background: transparent;
+    border: none;
+}
+
+
+/* VALOR */
+
+.historicos .detalhes-historico strong {
+    color: var(--Branco);
+    font-size: 20px;
+    white-space: nowrap;
+}
+
+
+/* STATUS CONCLUÍDO */
+
+.historicos .detalhes-historico .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 9px 20px;
+    margin: 0;
+
+    background: linear-gradient(
+        135deg,
+        #44774b,
+        #27452D
+    ) !important;
+
+    color: var(--Branco) !important;
+
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+
+/* EFEITO AO PASSAR O MOUSE */
+
+.historicos .historico:hover {
+    background: linear-gradient(
+        145deg,
+        #353535,
+        #292929
+    );
+
+    border-left: 3px solid var(--Laranja);
+}
+
+.historicos .historico:hover h3 {
+    color: var(--Laranja);
+}
+
+
+/* =========================
+   RESPONSIVIDADE - TABLETS
+========================= */
 
 @media (max-width: 900px) {
 
@@ -440,26 +803,260 @@ hr {
         grid-template-columns: repeat(2, 1fr);
     }
 
+    .cards-pecas,
+    .cards-servicos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .historicos .historico {
+        gap: 15px;
+        padding: 22px;
+    }
+
 }
 
 
+/* =========================
+   CELULARES
+========================= */
+
 @media (max-width: 600px) {
+
+    /* SEÇÕES */
+
+    .inicio,
+    .ordens,
+    .agenda,
+    .cliente,
+    .veiculos,
+    .pecas,
+    .servicos,
+    .historicos {
+        margin: 40px auto 60px;
+        padding: 0 20px;
+    }
+
+
+    /* TÍTULOS */
+
+    .titulo {
+        margin-bottom: 25px;
+    }
+
+    .titulo h1 {
+        font-size: 27px;
+    }
+
+    .titulo p {
+        font-size: 15px;
+    }
+
+
+    /* TÍTULOS DOS PEDIDOS */
+
+    .ordens h2,
+    .agenda h2,
+    .historicos h2 {
+        font-size: 20px;
+        padding: 18px;
+    }
+
+
+    /* CARDS INICIAIS */
+
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+
+    /* CARDS DE PEÇAS E SERVIÇOS */
+
+    .cards-pecas,
+    .cards-servicos {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .card-5,
+    .card-6,
+    .card-7,
+    .card-8 {
+        padding: 22px;
+    }
+
+
+    /* PEDIDOS */
+
+    .ordens .pedido h3 {
+        font-size: 18px;
+        padding: 18px 20px 5px;
+    }
+
+    .ordens .pedido p {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+
+        padding: 5px 20px 18px;
+        gap: 12px;
+    }
+
+
+    /* AGENDA */
+
+    .agenda .horario h3,
+    .agenda .horario h4 {
+        margin: 0 !important;
+        padding: 18px 20px 5px;
+        text-align: left;
+    }
+
+    .agenda .horario h3 {
+        font-size: 23px;
+    }
+
+    .agenda .horario h4 {
+        font-size: 18px;
+    }
+
+    .agenda .horario p {
+        margin: 0 !important;
+        padding: 5px 20px 18px;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+
+        text-align: left;
+        gap: 10px;
+    }
+
+
+    /* STATUS */
+
+    .ordens .badge,
+    .agenda .badge {
+        margin-left: auto;
+        padding: 8px 12px;
+        font-size: 11px;
+        flex-shrink: 0;
+    }
+
+
+    /* BOTÕES */
+
+    .ordens button,
+    .agenda button,
+    .cliente button,
+    .veiculos button,
+    .pecas button,
+    .servicos button {
+        margin-top: 25px;
+        padding: 14px;
+    }
+
+    .ordens button a,
+    .agenda button a,
+    .cliente button a,
+    .veiculos button a,
+    .pecas button a,
+    .servicos button a {
+        font-size: 14px;
+    }
+
+
+    /* BARRAS DE PESQUISA */
+
+    .barra-pesquisa {
+        width: 100%;
+        margin: 20px 0;
+        padding: 20px;
+    }
+
+    .barra-pesquisa label {
+        font-size: 16px;
+        margin-bottom: 12px;
+    }
+
+    .campo-pesquisa {
+        height: 50px;
+        padding: 0 14px;
+    }
+
+    .campo-pesquisa input {
+        font-size: 14px;
+    }
+
+
+    /* HISTÓRICO */
+
+    .historicos .ultimasOrdens h2 {
+        font-size: 20px;
+        padding: 18px 20px;
+    }
+
+    .historicos .historico {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+
+        padding: 20px;
+    }
+
+    .historicos .informacoes-historico h3 {
+        font-size: 18px;
+        margin-bottom: 10px !important;
+    }
+
+    .historicos .informacoes-historico p {
+        font-size: 14px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    .historicos .detalhes-historico {
+        justify-content: space-between;
+        border-top: 1px solid var(--Cinza-Escuro);
+        padding-top: 15px;
+    }
+
+    .historicos .detalhes-historico p {
+        width: 100%;
+        flex-direction: row-reverse;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .historicos .detalhes-historico strong {
+        font-size: 18px;
+    }
+
+    .historicos .detalhes-historico .badge {
+        font-size: 11px;
+        padding: 8px 13px;
+    }
+
+
+    /* CABEÇALHO */
 
     .container {
         padding: 10px 20px;
     }
 
-    .inicio {
-        margin: 40px auto;
-        padding: 0 20px;
-    }
-
-    .cards {
-        grid-template-columns: 1fr;
+    .logo {
+        gap: 5px;
     }
 
     .logo h1 {
         font-size: 27px;
+    }
+
+    .logo p {
+        font-size: 12px;
     }
 
     .container img {
@@ -467,8 +1064,85 @@ hr {
         height: 60px;
     }
 
-    .titulo h2 {
-        font-size: 27px;
+
+    /* DIVISÓRIAS */
+
+    hr {
+        width: calc(100% - 40px);
+        margin-top: 50px;
     }
 
 }
+
+
+/* =========================
+   CELULARES PEQUENOS
+========================= */
+
+@media (max-width: 380px) {
+
+    .container {
+        padding: 10px;
+    }
+
+    .container img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .logo h1 {
+        font-size: 20px;
+    }
+
+    .logo p {
+        font-size: 11px;
+    }
+
+    .titulo h1 {
+        font-size: 24px;
+    }
+
+    .titulo p {
+        font-size: 14px;
+    }
+
+    .card-5,
+    .card-6,
+    .card-7,
+    .card-8 {
+        padding: 18px;
+    }
+
+    .campo-pesquisa {
+        padding: 0 10px;
+    }
+
+    .campo-pesquisa input {
+        font-size: 12px;
+    }
+
+    .icone-pesquisa svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .ordens .badge,
+    .agenda .badge {
+        font-size: 10px;
+        padding: 7px 10px;
+    }
+
+    .historicos .informacoes-historico h3 {
+        font-size: 16px;
+    }
+
+    .historicos .informacoes-historico p {
+        font-size: 13px;
+    }
+
+    .historicos .detalhes-historico strong {
+        font-size: 16px;
+    }
+
+}
+

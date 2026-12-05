@@ -1,25 +1,30 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="./CSS/corpo.css">
+
     <title>Garage Prime</title>
 </head>
 
 <body>
 
     <header class="cabecalho">
+
         <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+
             <section class="container">
 
                 <section class="logo">
                     <img src="./IMG/logo.png" alt="Logo">
+
                     <section>
-                        <h1>
-                            <span>Garage</span> Prime
-                        </h1>
+                        <h1><span>Garage</span> Prime</h1>
                         <p>Área do funcionário</p>
                     </section>
                 </section>
@@ -31,36 +36,46 @@
                     aria-controls="menuPrincipal"
                     aria-expanded="false"
                     aria-label="Abrir navegação">
+
                     <span class="navbar-toggler-icon"></span>
+
                 </button>
 
                 <section class="collapse navbar-collapse" id="menuPrincipal">
+
                     <section class="navbar-nav ms-auto">
                         <a href="#inicio" class="nav-link">Início</a>
                         <a href="#ordens" class="nav-link">Ordens</a>
                         <a href="#agenda" class="nav-link">Agenda</a>
                         <a href="#cliente" class="nav-link">Clientes</a>
-                        <a href="#" class="nav-link">Veículos</a>
-                        <a href="#" class="nav-link">Peças</a>
-                        <a href="#" class="nav-link">Serviços</a>
-                        <a href="#" class="nav-link">Histórico</a>
+                        <a href="#veiculos" class="nav-link">Veículos</a>
+                        <a href="#pecas" class="nav-link">Peças</a>
+                        <a href="#servicos" class="nav-link">Serviços</a>
+                        <a href="#historico" class="nav-link">Histórico</a>
                     </section>
+
                 </section>
 
             </section>
+
         </nav>
+
     </header>
 
 
     <main>
 
+        <!-- INÍCIO -->
+
         <section class="inicio" id="inicio">
+
             <section class="titulo">
                 <h1>Olá, funcionário!</h1>
                 <p>Resumo das atividades da oficina hoje</p>
             </section>
 
             <section class="cards">
+
                 <article class="card-1">
                     <section>
                         <h3>04</h3>
@@ -88,117 +103,405 @@
                         <p>Serviços em andamento</p>
                     </section>
                 </article>
+
             </section>
+
         </section>
 
         <hr>
 
+
+        <!-- ORDENS DE SERVIÇO -->
+
         <section class="ordens" id="ordens">
+
             <section class="titulo">
                 <h1>Ordens de Serviço</h1>
                 <p>Confira as movimentações e pedidos da oficina.</p>
             </section>
-            
+
             <section class="pedidos">
+
                 <h2>Pedidos recentes</h2>
+
                 <article class="pedido">
-                    <h3 class="m-4">Pedido #20</h3>
-                    <p class="m-4">
-                        Troca de óleo e filtro do motor  <span class="badge text-bg-danger">Pendente</span>
+                    <h3>Pedido #20</h3>
+                    <p>
+                        Troca de óleo e filtro do motor
+                        <span class="badge text-bg-danger">Pendente</span>
                     </p>
                 </article>
-            
+
                 <article class="pedido">
-                    <h3 class="m-4">Pedido #19</h3>
-                    <p class="m-4">
-                        Troca da bomba de água  <span class="badge text-bg-success">Entregue</span>
+                    <h3>Pedido #19</h3>
+                    <p>
+                        Troca da bomba de água
+                        <span class="badge text-bg-success">Entregue</span>
                     </p>
                 </article>
-            
-                <article class="pedido"> 
-                    <h3 class="m-4">Pedido #18</h3>
-                    <p class="m-4">
-                        Diagnóstico do sistema elétrico  <span class="badge text-bg-warning">Em andamento</span>
+
+                <article class="pedido">
+                    <h3>Pedido #18</h3>
+                    <p>
+                        Diagnóstico do sistema elétrico
+                        <span class="badge text-bg-warning">Em andamento</span>
                     </p>
                 </article>
+
             </section>
-            
-            <br>
 
             <button>
                 <a href="./todasOrdens.html">Ver todas as ordens de serviço</a>
             </button>
+
         </section>
 
         <hr>
 
+
+        <!-- AGENDA -->
+
         <section class="agenda" id="agenda">
+
             <section class="titulo">
                 <h1>Agenda</h1>
                 <p>Confira seus horários abaixo</p>
             </section>
 
             <section class="horarios">
+
                 <h2>Compromissos do dia</h2>
+
                 <article class="horario">
-                    <h3 class="m-4">08:00</h3>
-                    <h4 class="m-4">Troca de óleo</h4>
-                    <p class="m-4">
-                        Cliente: Henrique Martins  <span class="badge text-bg-success">Concluído</span>
+                    <h3>08:00</h3>
+                    <h4>Troca de óleo e filtro do motor</h4>
+                    <p>
+                        Cliente: Henrique Martins
+                        <span class="badge text-bg-success">Concluído</span>
                     </p>
                 </article>
-            
+
                 <article class="horario">
-                    <h3 class="m-4">10:00</h3>
-                    <h4 class="m-4">Alinhamento de rodas</h4>
-                    <p class="m-4">
-                        Cliente: Mariana Gomes <span class="badge text-bg-warning">Em andamento</span>
+                    <h3>10:00</h3>
+                    <h4>Alinhamento de rodas dianteiras</h4>
+                    <p>
+                        Cliente: Mariana Gomes
+                        <span class="badge text-bg-warning">Em andamento</span>
                     </p>
                 </article>
-            
-                <article class="horario"> 
-                    <h3 class="m-4">14:00</h3>
-                    <h4 class="m-4">Revisão do veículo</h4>
-                    <p class="m-4">
-                        Cliente: Thiago Lopes  <span class="badge text-bg-danger">Agendado</span>
+
+                <article class="horario">
+                    <h3>14:00</h3>
+                    <h4>Revisão completa do veículo</h4>
+                    <p>
+                        Cliente: Thiago Lopes
+                        <span class="badge text-bg-danger">Agendado</span>
                     </p>
                 </article>
+
             </section>
 
-            <br>
-
             <button>
-                <a href="#">+ ADICONAR COMPROMISSO</a>
+                <a href="#">+ ADICIONAR COMPROMISSO</a>
             </button>
 
         </section>
 
         <hr>
 
+
+        <!-- CLIENTES -->
+
         <section class="cliente" id="cliente">
+
             <section class="titulo">
                 <h1>Clientes</h1>
                 <p>Deseja encontrar um cliente? Pesquise abaixo.</p>
             </section>
 
-             <nav class="barra-pesquisa">
-                <label for="cliente">Pesquisar cliente</label>
-                <br><br>
-                <input
-                    type="text"
-                    id="cliente"
-                    placeholder="Digite o nome ou CPF do cliente..."
-                >
-            </nav>
-            
-            <br>
+            <section class="barra-pesquisa">
+
+                <label for="pesquisaCliente">Pesquisar cliente</label>
+
+                <section class="campo-pesquisa">
+
+                    <input
+                        type="text"
+                        id="pesquisaCliente"
+                        placeholder="Digite o nome ou CPF do cliente..."
+                    >
+
+                    <span class="icone-pesquisa">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                            width="22" height="22"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path d="m20 20-4-4"></path>
+                        </svg>
+                    </span>
+
+                </section>
+
+            </section>
 
             <button>
                 <a href="#">+ CADASTRAR NOVO CLIENTE</a>
             </button>
+
         </section>
 
-        
+        <hr>
+
+
+        <!-- VEÍCULOS -->
+
+        <section class="veiculos" id="veiculos">
+
+            <section class="titulo">
+                <h1>Veículos</h1>
+                <p>Deseja encontrar um veículo? Pesquise abaixo.</p>
+            </section>
+
+            <section class="barra-pesquisa">
+
+                <label for="pesquisaVeiculo">Pesquisar veículo</label>
+
+                <section class="campo-pesquisa">
+
+                    <input
+                        type="text"
+                        id="pesquisaVeiculo"
+                        placeholder="Digite o modelo ou proprietário..."
+                    >
+
+                    <span class="icone-pesquisa">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                            width="22" height="22"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path d="m20 20-4-4"></path>
+                        </svg>
+                    </span>
+
+                </section>
+
+            </section>
+
+            <button>
+                <a href="#">+ CADASTRAR NOVO VEÍCULO</a>
+            </button>
+
+        </section>
+
+        <hr>
+
+
+        <!-- PEÇAS E ESTOQUE -->
+
+        <section class="pecas" id="pecas">
+
+            <section class="titulo">
+                <h1>Peças e Estoque</h1>
+                <p>Pesquise peças e consulte os produtos disponíveis na oficina.</p>
+            </section>
+
+            <section class="cards-pecas">
+
+                <article class="card-5">
+                    <section>
+                        <h3>20</h3>
+                        <p>Peças em estoque</p>
+                    </section>
+                </article>
+
+                <article class="card-6">
+                    <section>
+                        <h3>02</h3>
+                        <p>Atenção ao estoque</p>
+                    </section>
+                </article>
+
+            </section>
+            
+            <br>
+
+            <section class="barra-pesquisa">
+
+                <label for="pesquisaPeca">Pesquisar peça</label>
+
+                <section class="campo-pesquisa">
+
+                    <input
+                        type="text"
+                        id="pesquisaPeca"
+                        placeholder="Digite o nome ou código da peça..."
+                    >
+
+                    <span class="icone-pesquisa">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                            width="22" height="22"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path d="m20 20-4-4"></path>
+                        </svg>
+                    </span>
+
+                </section>
+
+            </section>
+
+            <button>
+                <a href="#">+ CADASTRAR NOVA PEÇA</a>
+            </button>
+
+        </section>
+
+        <hr>
+
+        <section class="servicos" id="servicos">
+
+            <section class="titulo">
+                <h1>Serviços</h1>
+                <p>Consulte os serviços disponíveis e acompanhe os trabalhos da oficina.</p>
+            </section>
+
+            <section class="cards-servicos">
+
+                <article class="card-7">
+                    <section>
+                        <h3>04</h3>
+                        <p>Serviços cadastrados</p>
+                    </section>
+                </article>
+
+                <article class="card-8">
+                    <section>
+                        <h3>02</h3>
+                        <p>Em andamento</p>
+                    </section>
+                </article>
+
+            </section>
+
+            <br>
+
+            <section class="barra-pesquisa">
+
+                <label for="pesquisaServico">Pesquisar serviço</label>
+
+                <section class="campo-pesquisa">
+                    <input
+                        type="text"
+                        id="pesquisaServico"
+                        placeholder="Digite o nome ou ID do serviço..."
+                    >
+
+                    <span class="icone-pesquisa">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                            width="22" height="22"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path d="m20 20-4-4"></path>
+                        </svg>
+                    </span>
+                </section>
+
+            </section>
+
+            <br>
+
+            <button>
+                <a href="#">+ CADASTRAR NOVO SERVIÇO</a>
+            </button>
+
+        </section>
+
+        <hr>
+
+
+        <section class="historicos" id="historico">
+
+            <section class="titulo">
+                <h1>Histórico</h1>
+                <p>Consulte os serviços já realizados e acompanhe os registros da oficina.</p>
+            </section>
+
+            <section class="ultimasOrdens">
+
+                <h2>Serviços realizados</h2>
+
+                <article class="historico">
+                    <section class="informacoes-historico">
+                        <h3>Ordem de serviço #1024</h3>
+                        <p>Cliente: Gabriela Lima</p>
+                        <p>Veículo: Ford Ka — 2019</p>
+                        <p>Serviço: Troca de discos e pastilhas dianteiras</p>
+                    </section>
+
+                    <section class="detalhes-historico">
+                        <p>
+                            <strong>R$ 250,00</strong>
+                            <span class="badge text-bg-success">Concluído</span>
+                        </p>
+                    </section>
+                </article>
+
+
+                <article class="historico">
+                    <section class="informacoes-historico">
+                        <h3>Ordem de serviço #1023</h3>
+                        <p>Cliente: Olivia Mendes</p>
+                        <p>Veículo: Toyota Corolla — 2021</p>
+                        <p>Serviço: Troca da correia dentada</p>
+                    </section>
+
+                    <section class="detalhes-historico">
+                        <p>
+                            <strong>R$ 220,00</strong>
+                            <span class="badge text-bg-success">Concluído</span>
+                        </p>
+                    </section>
+                </article>
+
+
+                <article class="historico">
+                    <section class="informacoes-historico">
+                        <h3>Ordem de serviço #1022</h3>
+                        <p>Cliente: Carla Oliveira</p>
+                        <p>Veículo: Chevrolet Onix — 2019</p>
+                        <p>Serviço: Troca de óleo e filtro do motor</p>
+                    </section>
+
+                    <section class="detalhes-historico">
+                        <p>
+                            <strong>R$ 120,00</strong>
+                            <span class="badge text-bg-success">Concluído</span>
+                        </p>
+                    </section>
+                </article>
+
+            </section>
+
+        </section>
+
+
+
 
     </main>
 
@@ -206,6 +509,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
+
         document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
 
             link.addEventListener('click', function() {
@@ -219,6 +523,7 @@
             });
 
         });
+
     </script>
 
 </body>
