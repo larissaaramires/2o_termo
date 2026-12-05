@@ -1,0 +1,288 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #0B0B0B;
+    color: white;
+}
+
+:root {
+    --Preto: #0B0B0B;
+    --Preto-Suave: #121212;
+    --Grafite: #252525;
+    --Grafite-Claro: #303030;
+    --Cinza-Escuro: #454545;
+    --Cinza-Médio: #808080;
+    --Cinza-Claro: #D9D9D9;
+    --Branco-Gelo: #F5F5F5;
+    --Branco: #FFFFFF;
+    --Laranja: #FF8000;
+    --Laranja-Escuro: #D35400;
+    --Laranja-Muito-Escuro: #923a00;
+    --Laranja-Preto: #532201;
+    --Laranja-Avermelhado: #e64b00;
+}
+
+
+.cabecalho {
+    width: 100%;
+}
+
+.navbar {
+    width: 100%;
+    background-color: var(--Preto-Suave) !important;
+    border-bottom: 2px solid var(--Laranja-Preto);
+}
+
+.container {
+    padding: 15px 30px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.container img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.logo h1 {
+    margin: 0;
+    font-size: 36px;
+    color: var(--Branco);
+}
+
+.logo h1 span {
+    color: var(--Laranja);
+}
+
+.logo p {
+    margin: 3px 0 0;
+    color: var(--Cinza-Claro);
+    font-size: 16px;
+}
+
+
+/* MENU */
+
+.navbar-nav {
+    gap: 5px;
+}
+
+.nav-link {
+    font-size: 15px;
+    padding: 10px 12px !important;
+    color: var(--Cinza-Claro) !important;
+    border-radius: 6px;
+}
+
+.nav-link:hover {
+    color: var(--Branco) !important;
+    background-color: var(--Laranja-Preto);
+}
+
+.ordem {
+    color: var(--Laranja) !important;
+}
+
+/* CORES */
+
+:root {
+    --Preto: #0B0B0B;
+    --Grafite: #252525;
+    --Cinza-Escuro: #454545;
+    --Cinza-Médio: #808080;
+    --Cinza-Claro: #D9D9D9;
+    --Branco: #FFFFFF;
+
+    --Laranja: #FF8000;
+    --Laranja-Escuro: #D35400;
+    --Laranja-Muito-Escuro: #923a00;
+    --Laranja-Preto: #532201;
+}
+
+/* ÁREA DOS PEDIDOS */
+
+.pedidos {
+    width: 100%;
+    max-width: 920px;
+    margin: 20px auto;
+    background-color: var(--Grafite);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #303030;
+}
+
+/* TÍTULO */
+
+.pedidos h1 {
+    padding: 22px 30px;
+    color: var(--Laranja);
+    background-color: #252525;
+    border-bottom: 2px solid var(--Laranja);
+}
+
+/* CADA PEDIDO */
+
+.pedido {
+    background-color: #252525;
+    border-bottom: 1px solid var(--Cinza-Escuro);
+}
+
+.pedido:last-child {
+    border-bottom: none;
+}
+
+/* NÚMERO DO PEDIDO */
+
+.pedido h2 {
+    font-size: 20px;
+    padding: 20px 30px 8px;
+    color: var(--Branco);
+}
+
+/* DESCRIÇÃO */
+
+.pedido p {
+    position: relative;
+    padding: 0 30px 20px;
+    color: var(--Cinza-Claro);
+    font-size: 16px;
+    min-height: 35px;
+}
+
+/* STATUS */
+
+.pendente,
+.andamento,
+.entregue {
+    position: absolute;
+    right: 30px;
+    top: -5px;
+
+    padding: 8px 15px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* PENDENTE */
+
+.pendente {
+    background: linear-gradient(
+        135deg,
+        #b41616,
+        #690c0c
+    ) !important;
+    color: var(--Branco) !important;
+}
+
+/* Entregue */
+
+.entregue {
+    background: linear-gradient(
+        135deg,
+        #44774b,
+        #27452D
+    ) !important;
+    color: var(--Branco) !important;
+}
+
+/* Em andamento */
+
+.andamento {
+    background: linear-gradient(
+        135deg,
+        #ee550f,
+        #a83c0a
+    ) !important;
+    color: var(--Branco) !important;
+}
+
+
+/* EFEITO AO PASSAR O MOUSE */
+
+.pedido:hover {
+    background-color: #2B2B2B;
+}
+
+.pedido:hover h2 {
+    color: var(--Laranja);
+}
+
+.container button {
+    width: 16%;
+    padding: 15px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(
+        90deg,
+        var(--Laranja),
+        var(--Laranja-Avermelhado)
+    );
+    color: var(--Branco);
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.container button:hover {
+    background: linear-gradient(
+        90deg,
+        var(--Laranja-Escuro),
+        var(--Laranja-Muito-Escuro)
+    );
+}
+
+.container button a {
+    color: var(--Branco);
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+
+    .pedidos {
+        margin: 10px;
+        width: auto;
+    }
+
+    .pedidos > h1 {
+        font-size: 21px;
+        padding: 20px;
+    }
+
+    .pedido h2 {
+        font-size: 18px;
+        padding: 18px 20px 8px;
+    }
+
+    .pedido p {
+        padding: 0 20px 18px;
+        font-size: 14px;
+        padding-right: 130px;
+    }
+
+    .status {
+        right: 20px;
+        top: -5px;
+        padding: 7px 10px;
+        font-size: 11px;
+    }
+
+}
