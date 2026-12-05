@@ -33,7 +33,20 @@
 
     <main class="pedidos">
 
-        <h1>Ordens de serviço</h1>
+        <section class="topo-pedidos">
+
+            <h1>Ordens de serviço</h1>
+
+            <section class="pesquisa-pedidos">
+                <input
+                    type="text"
+                    id="pesquisaPedido"
+                    placeholder="Pesquisar pedido..."
+                >
+                <span>⌕</span>
+            </section>
+
+        </section>
 
         <!-- PEDIDO 01 -->
         <article class="pedido">
@@ -216,6 +229,27 @@
         </article>
 
     </main>
+
+    <script>
+        const pesquisa = document.getElementById('pesquisaPedido');
+        const pedidos = document.querySelectorAll('.pedido');
+
+        pesquisa.addEventListener('input', function () {
+
+            const texto = this.value.toLowerCase().trim();
+
+            pedidos.forEach(pedido => {
+
+                const conteudo = pedido.textContent.toLowerCase();
+
+                pedido.style.display = conteudo.includes(texto)
+                    ? ''
+                    : 'none';
+
+            });
+
+        });
+    </script>
 
 </body>
 </html>

@@ -95,7 +95,7 @@ body {
     background-color: var(--Laranja-Preto);
 }
 
-.nav-link.active {
+.navbar .navbar-nav .nav-link.active {
     color: var(--Laranja) !important;
 }
 
