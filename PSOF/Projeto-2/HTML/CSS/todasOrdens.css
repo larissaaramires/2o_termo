@@ -369,6 +369,7 @@ body {
         #353535,
         #292929
     );
+    border-left: 3px solid var(--Laranja);
 }
 
 .pedido:hover h2 {
