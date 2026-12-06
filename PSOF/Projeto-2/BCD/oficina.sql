@@ -1,5 +1,3 @@
--- Active: 1788519236873@@127.0.0.1@3308@garage_prime
--- =========================================================
 -- BANCO DE DADOS: GARAGE_PRIME
 
 DROP DATABASE IF EXISTS GARAGE_PRIME;
