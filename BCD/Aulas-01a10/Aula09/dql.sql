@@ -321,4 +321,4 @@ FROM categoria as CA
 INNER JOIN produto as PR
 ON PR.id_categoria = CA.id_categoria
 GROUP BY CA.id_categoria, CA.nome 
-ORDER BY preco_medio DESC;
+ORDER BY preco_medio DESC
