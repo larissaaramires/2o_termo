@@ -1,3 +1,4 @@
+-- Active: 1796825535067@@127.0.0.1@3308
 -- Projeto SmartCoffee - Larissa
 
 create database smartcoffee_larissa;

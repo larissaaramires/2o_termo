@@ -1,4 +1,4 @@
--- Active: 1794485352621@@127.0.0.1@3308@mysql
+-- Active: 1796825535067@@127.0.0.1@3308@smartcoffee_dml_larissa
 drop database if EXISTS smartcoffee_dml_larissa;
 create database smartcoffee_dml_larissa;
 use smartcoffee_dml_larissa;
@@ -84,9 +84,10 @@ INSERT INTO cliente (nome, email, telefone, cidade, ativo) VALUES
 INSERT INTO categoria (nome) VALUES
 ('Cafés'), ('Bebidas Geladas'), ('Bebidas Quentes'), ('Salgados'), ('Sobremesas'), ('Combo');
 
+SELECT * FROM categoria;
 INSERT INTO produto (nome, preco, ativo, id_categoria) VALUES
 ('Café Tradicional', 7.00, TRUE, 1),
-('Morango Cravejado', 20.00, TRUE, 7),
+('Morango Cravejado', 20.00, TRUE, 5),
 ('Coca-Cola', 6.00, TRUE, 2),
 ('Chá', 8.00, TRUE, 3),
 ('Croissant', 18.00, TRUE, 4),
@@ -100,14 +101,16 @@ INSERT INTO pedido (data_pedido, status_pedido, valor_total, id_cliente) VALUES
 (now(), 'FINALIZADO', 8.00, 10),
 (now(), 'CANCELADO', 20.00, 11);
 
+SELECT * FROM pedido;
+SELECT * FROM produto;
 INSERT INTO item_pedido (id_pedido, id_produto, quantidade, preco_unitario, observacao) VALUES
-(1, 70, 1, 14.00, 'Tudo bem quente'),
-(2, 65, 1, 20.00, ''),
-(2, 68, 1, 18.00, ''),
-(2, 66, 1, 6.00, ''),
-(3, 64, 1, 7.00, ''),
-(4, 67, 1, 8.00, ''),
-(5, 65, 1, 20.00, '');
+(1, 14, 1, 14.00, 'Tudo bem quente'),
+(2, 9, 1, 20.00, ''),
+(2, 12, 1, 18.00, ''),
+(2, 10, 1, 6.00, ''),
+(3, 8, 1, 7.00, ''),
+(4, 11, 1, 8.00, ''),
+(5, 13, 1, 12.00, '');
 
 INSERT INTO forma_pagamento (descricao) VALUES
 ('Cartão de Crédito'),
