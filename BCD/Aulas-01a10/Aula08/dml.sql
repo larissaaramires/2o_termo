@@ -225,7 +225,7 @@ WHERE p.id_pedido = @pedido_compra;
 -- EXEMPLO 1:
 START TRANSACTION;
 UPDATE produto
-set preco = preco * 2.80
+set preco = preco * 2.8
 where id_categoria = 1;
 
 -- EXEMPLO 2:
