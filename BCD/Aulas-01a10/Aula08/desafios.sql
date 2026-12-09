@@ -223,7 +223,7 @@ WHERE item_pedido.id_pedido = @pedido_commit;
 -- Cadastro de um novo produto
 SELECT * FROM categoria;
 INSERT INTO produto (nome, preco, ativo, id_categoria) VALUES
-('Cappuccino de Avelã', 12.00, TRUE, 3)
+('Cappuccino de Avelã', 12.00, TRUE, 3);
 
 -- Atualizando o preço do produto
 UPDATE produto
