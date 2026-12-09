@@ -233,3 +233,7 @@ WHERE nome = 'Cappuccino de Avelã';
 -- Consultando o produto atualizado
 SELECT * FROM produto
 WHERE nome = 'Cappuccino de Avelã';
+
+-- Regra de negócio: 
+-- Quando o SmartCoffee lança um novo produto, ele precisa ser cadastrado no sistema. 
+-- Caso o preço inicial seja definido incorretamente, ele poderá ser corrigido por meio de um UPDATE.
