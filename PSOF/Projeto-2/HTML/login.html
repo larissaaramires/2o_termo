@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="CSS/login.css">
+    <link rel="stylesheet" href="CSS/integracao.css">
     <title>Garage Prime</title>
 </head>
 <body>
@@ -25,7 +26,7 @@
 
             <h2>Acesse sua conta:</h2>
 
-            <form>
+            <form id="formLogin" novalidate>
 
                 <label for="email">Usuário:</label>
                 <input type="email" id="email" name="email"
@@ -35,8 +36,10 @@
                 <input type="password" id="senha" name="senha"
                 placeholder="Digite seu CPF" required>
 
-                <button class="botao">
-                    <a href="corpo.html">Acessar site <span>→</span></a>
+                <p id="mensagemLogin" class="mensagem-login"></p>
+
+                <button type="submit" class="botao" id="botaoLogin">
+                    <a>Acessar site <span>→</span></a>
                 </button>
 
             </form>
@@ -44,6 +47,9 @@
         </section>
 
     </main>
+
+    <script src="JS/api.js"></script>
+    <script src="JS/login.js"></script>
 
 </body>
 </html>

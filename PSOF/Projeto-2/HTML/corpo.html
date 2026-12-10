@@ -8,6 +8,7 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="./CSS/corpo.css">
+    <link rel="stylesheet" href="./CSS/integracao.css">
 
     <title>Garage Prime</title>
 </head>
@@ -52,6 +53,7 @@
                         <a href="#pecas" class="nav-link">Peças</a>
                         <a href="#servicos" class="nav-link">Serviços</a>
                         <a href="#historico" class="nav-link">Histórico</a>
+                        <a href="login.html" class="nav-link link-sair" id="btnSair">Sair</a>
                     </section>
 
                 </section>
@@ -70,36 +72,36 @@
         <section class="inicio" id="inicio">
 
             <section class="titulo">
-                <h1>Olá, funcionário!</h1>
-                <p>Resumo das atividades da oficina hoje</p>
+                <h1 id="saudacao">Olá, funcionário!</h1>
+                <p id="cargoFuncionario">Resumo das atividades da oficina hoje</p>
             </section>
 
             <section class="cards">
 
                 <article class="card-1">
                     <section>
-                        <h3>04</h3>
+                        <h3 id="cardDoDia">--</h3>
                         <p>Serviços do dia</p>
                     </section>
                 </article>
 
                 <article class="card-2">
                     <section>
-                        <h3>01</h3>
+                        <h3 id="cardConcluidos">--</h3>
                         <p>Serviços concluídos</p>
                     </section>
                 </article>
 
                 <article class="card-3">
                     <section>
-                        <h3>02</h3>
+                        <h3 id="cardPendentes">--</h3>
                         <p>Serviços pendentes</p>
                     </section>
                 </article>
 
                 <article class="card-4">
                     <section>
-                        <h3>01</h3>
+                        <h3 id="cardAndamento">--</h3>
                         <p>Serviços em andamento</p>
                     </section>
                 </article>
@@ -124,29 +126,8 @@
 
                 <h2>Pedidos recentes</h2>
 
-                <article class="pedido">
-                    <h3>Pedido #20</h3>
-                    <p>
-                        Troca de óleo e filtro do motor
-                        <span class="badge text-bg-danger">Pendente</span>
-                    </p>
-                </article>
-
-                <article class="pedido">
-                    <h3>Pedido #19</h3>
-                    <p>
-                        Troca da bomba de água
-                        <span class="badge text-bg-success">Entregue</span>
-                    </p>
-                </article>
-
-                <article class="pedido">
-                    <h3>Pedido #18</h3>
-                    <p>
-                        Diagnóstico do sistema elétrico
-                        <span class="badge text-bg-warning">Em andamento</span>
-                    </p>
-                </article>
+                <!-- Preenchido pelo JS/corpo.js com as 3 ordens mais recentes do banco -->
+                <section id="listaPedidos"><p class="vazio">Carregando...</p></section>
 
             </section>
 
@@ -170,39 +151,15 @@
 
             <section class="horarios">
 
-                <h2>Compromissos do dia</h2>
+                <h2>Próximos compromissos</h2>
 
-                <article class="horario">
-                    <h3>08:00</h3>
-                    <h4>Troca de óleo e filtro do motor</h4>
-                    <p>
-                        Cliente: Henrique Martins
-                        <span class="badge text-bg-success">Concluído</span>
-                    </p>
-                </article>
-
-                <article class="horario">
-                    <h3>10:00</h3>
-                    <h4>Alinhamento de rodas dianteiras</h4>
-                    <p>
-                        Cliente: Mariana Gomes
-                        <span class="badge text-bg-warning">Em andamento</span>
-                    </p>
-                </article>
-
-                <article class="horario">
-                    <h3>14:00</h3>
-                    <h4>Revisão completa do veículo</h4>
-                    <p>
-                        Cliente: Thiago Lopes
-                        <span class="badge text-bg-danger">Agendado</span>
-                    </p>
-                </article>
+                <!-- Preenchido pelo JS/corpo.js: ordens de hoje em diante que não terminaram -->
+                <section id="listaAgenda"><p class="vazio">Carregando...</p></section>
 
             </section>
 
-            <button>
-                <a href="#">+ ADICIONAR COMPROMISSO</a>
+            <button type="button" id="btnNovaOrdem">
+                <a>+ ADICIONAR COMPROMISSO</a>
             </button>
 
         </section>
@@ -248,8 +205,11 @@
 
             </section>
 
-            <button>
-                <a href="#">+ CADASTRAR NOVO CLIENTE</a>
+            <!-- Resultados da pesquisa (JS/corpo.js) -->
+            <section class="resultados" id="resultadosClientes"><p class="vazio">Carregando...</p></section>
+
+            <button type="button" id="btnNovoCliente">
+                <a>+ CADASTRAR NOVO CLIENTE</a>
             </button>
 
         </section>
@@ -295,8 +255,11 @@
 
             </section>
 
-            <button>
-                <a href="#">+ CADASTRAR NOVO VEÍCULO</a>
+            <!-- Resultados da pesquisa (JS/corpo.js) -->
+            <section class="resultados" id="resultadosVeiculos"><p class="vazio">Carregando...</p></section>
+
+            <button type="button" id="btnNovoVeiculo">
+                <a>+ CADASTRAR NOVO VEÍCULO</a>
             </button>
 
         </section>
@@ -317,14 +280,14 @@
 
                 <article class="card-5">
                     <section>
-                        <h3>20</h3>
+                        <h3 id="cardPecasEstoque">--</h3>
                         <p>Peças em estoque</p>
                     </section>
                 </article>
 
                 <article class="card-6">
                     <section>
-                        <h3>02</h3>
+                        <h3 id="cardEstoqueBaixo">--</h3>
                         <p>Atenção ao estoque</p>
                     </section>
                 </article>
@@ -362,8 +325,11 @@
 
             </section>
 
-            <button>
-                <a href="#">+ CADASTRAR NOVA PEÇA</a>
+            <!-- Resultados da pesquisa (JS/corpo.js) -->
+            <section class="resultados" id="resultadosPecas"><p class="vazio">Carregando...</p></section>
+
+            <button type="button" id="btnNovaPeca">
+                <a>+ CADASTRAR NOVA PEÇA</a>
             </button>
 
         </section>
@@ -381,14 +347,14 @@
 
                 <article class="card-7">
                     <section>
-                        <h3>04</h3>
+                        <h3 id="cardServicosCadastrados">--</h3>
                         <p>Serviços cadastrados</p>
                     </section>
                 </article>
 
                 <article class="card-8">
                     <section>
-                        <h3>02</h3>
+                        <h3 id="cardServicosAndamento">--</h3>
                         <p>Em andamento</p>
                     </section>
                 </article>
@@ -424,10 +390,13 @@
 
             </section>
 
+            <!-- Resultados da pesquisa (JS/corpo.js) -->
+            <section class="resultados" id="resultadosServicos"><p class="vazio">Carregando...</p></section>
+
             <br>
 
-            <button>
-                <a href="#">+ CADASTRAR NOVO SERVIÇO</a>
+            <button type="button" id="btnNovoServico">
+                <a>+ CADASTRAR NOVO SERVIÇO</a>
             </button>
 
         </section>
@@ -446,55 +415,8 @@
 
                 <h2>Serviços realizados</h2>
 
-                <article class="historico">
-                    <section class="informacoes-historico">
-                        <h3>Ordem de serviço #1024</h3>
-                        <p>Cliente: Gabriela Lima</p>
-                        <p>Veículo: Ford Ka — 2019</p>
-                        <p>Serviço: Troca de discos e pastilhas dianteiras</p>
-                    </section>
-
-                    <section class="detalhes-historico">
-                        <p>
-                            <strong>R$ 250,00</strong>
-                            <span class="badge text-bg-success">Concluído</span>
-                        </p>
-                    </section>
-                </article>
-
-
-                <article class="historico">
-                    <section class="informacoes-historico">
-                        <h3>Ordem de serviço #1023</h3>
-                        <p>Cliente: Olivia Mendes</p>
-                        <p>Veículo: Toyota Corolla — 2021</p>
-                        <p>Serviço: Troca da correia dentada</p>
-                    </section>
-
-                    <section class="detalhes-historico">
-                        <p>
-                            <strong>R$ 220,00</strong>
-                            <span class="badge text-bg-success">Concluído</span>
-                        </p>
-                    </section>
-                </article>
-
-
-                <article class="historico">
-                    <section class="informacoes-historico">
-                        <h3>Ordem de serviço #1022</h3>
-                        <p>Cliente: Carla Oliveira</p>
-                        <p>Veículo: Chevrolet Onix — 2019</p>
-                        <p>Serviço: Troca de óleo e filtro do motor</p>
-                    </section>
-
-                    <section class="detalhes-historico">
-                        <p>
-                            <strong>R$ 120,00</strong>
-                            <span class="badge text-bg-success">Concluído</span>
-                        </p>
-                    </section>
-                </article>
+                <!-- Preenchido pelo JS/corpo.js com as ordens FINALIZADAS -->
+                <section id="listaHistorico"><p class="vazio">Carregando...</p></section>
 
             </section>
 
@@ -518,7 +440,7 @@
                     <a href="#inicio">Início</a>
                     <a href="#ordens">Ordens de serviço</a>
                     <a href="#agenda">Agenda</a>
-                    <a href="#clientes">Clientes</a>
+                    <a href="#cliente">Clientes</a>
                     
                     <a href="#veiculos">Veículos</a>
                     <a href="#pecas">Peças</a>
@@ -550,6 +472,11 @@
 
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- INTEGRAÇÃO COM O BANCO (a ordem importa: api -> componentes -> página) -->
+    <script src="./JS/api.js"></script>
+    <script src="./JS/componentes.js"></script>
+    <script src="./JS/corpo.js"></script>
 
     <script>
 
