@@ -1,3 +1,5 @@
+/* CONFIGURAÇÕES GERAIS */
+
 * {
     margin: 0;
     padding: 0;
@@ -5,11 +7,75 @@
     font-family: Arial, sans-serif;
 }
 
+
+/* VARIÁVEIS */
+
+:root {
+
+    /* FONTES */
+
+    --fonte-botao: 16px;
+    --fonte-icone: 23px;
+    --fonte-input: 15px;
+    --fonte-logo: 36px;
+    --fonte-p: 16px;
+    --fonte-status: 13px;
+    --fonte-texto-apoio: 16px;
+    --fonte-titulo: 32px;
+    --fonte-titulo-pedido: 20px;
+
+
+    /* CORES */
+
+    --branco: #FFFFFF;
+
+    --cinza-claro: #D9D9D9;
+    --cinza-escuro: #454545;
+    --cinza-medio: #808080;
+
+    --grafite: #252525;
+    --grafite-claro: #303030;
+    --grafite-escuro: #353535;
+    --grafite-medio: #292929;
+    --grafite-medio-escuro: #242424;
+
+    --laranja: #FF8000;
+    --laranja-avermelhado: #E64B00;
+    --laranja-escuro: #D35400;
+    --laranja-muito-escuro: #923A00;
+    --laranja-preto: #532201;
+    --laranja-transparente: rgba(255, 128, 0, 0.10);
+
+    --preto: #0B0B0B;
+    --preto-suave: #121212;
+
+
+    /* STATUS */
+
+    --status-andamento: #EE550F;
+    --status-andamento-escuro: #A83C0A;
+    --status-concluido: #44774B;
+    --status-concluido-escuro: #27452D;
+    --status-pendente: #B41616;
+    --status-pendente-escuro: #690C0C;
+}
+
+
+/* PÁGINA */
+
 body {
     min-height: 100vh;
-    background: #0B0B0B;
-    color: white;
+    background: linear-gradient(
+        120deg,
+        var(--preto),
+        var(--grafite-medio-escuro)
+    );
+    color: var(--branco);
+    overflow-x: hidden;
 }
+
+
+/* CABEÇALHO */
 
 .cabecalho {
     width: 100%;
@@ -17,8 +83,10 @@ body {
 
 .navbar {
     width: 100%;
-    background-color: var(--Preto-Suave) !important;
-    border-bottom: 2px solid var(--Laranja-Preto);
+    padding: 0;
+
+    background-color: var(--preto-suave) !important;
+    border-bottom: 2px solid var(--laranja-preto);
 }
 
 .container {
@@ -28,210 +96,490 @@ body {
 .logo {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
 }
 
 .container img {
-    width: 80px;
-    height: 80px;
+    width: 100px;
+    height: 100px;
     object-fit: contain;
 }
 
 .logo h1 {
     margin: 0;
-    font-size: 36px;
-    color: var(--Branco);
+    font-size: var(--fonte-logo);
+    color: var(--branco);
 }
 
 .logo h1 span {
-    color: var(--Laranja);
+    color: var(--laranja);
 }
 
 .logo p {
     margin: 3px 0 0;
-    color: var(--Cinza-Claro);
-    font-size: 16px;
+    color: var(--cinza-claro);
+    font-size: var(--fonte-texto-apoio);
 }
 
 
-/* MENU */
+/* BOTÃO VOLTAR */
 
-.navbar-nav {
-    gap: 5px;
+.navbar .container button {
+    width: auto;
+    padding: 15px 25px;
+    margin: 0;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(
+        90deg,
+        var(--laranja),
+        var(--laranja-avermelhado)
+    );
+    color: var(--branco);
+    font-size: var(--fonte-botao);
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
-.nav-link {
-    font-size: 15px;
-    padding: 10px 12px !important;
-    color: var(--Cinza-Claro) !important;
-    border-radius: 6px;
+.navbar .container button:hover {
+    background: linear-gradient(
+        90deg,
+        var(--laranja-escuro),
+        var(--laranja-muito-escuro)
+    );
 }
 
-.nav-link:hover {
-    color: var(--Branco) !important;
-    background-color: var(--Laranja-Preto);
+.navbar .container button a {
+    color: var(--branco);
+    text-decoration: none;
+    font-size: var(--fonte-botao);
+    font-weight: bold;
 }
 
-.ordem {
-    color: var(--Laranja) !important;
-}
-
-/* CORES */
-
-:root {
-    --Preto: #0B0B0B;
-    --Grafite: #252525;
-    --Cinza-Escuro: #454545;
-    --Cinza-Médio: #808080;
-    --Cinza-Claro: #D9D9D9;
-    --Branco: #FFFFFF;
-
-    --Laranja: #FF8000;
-    --Laranja-Escuro: #D35400;
-    --Laranja-Muito-Escuro: #923a00;
-    --Laranja-Preto: #532201;
-}
 
 /* ÁREA DOS PEDIDOS */
 
 .pedidos {
-    width: 100%;
-    max-width: 920px;
-    margin: 20px auto;
-    background-color: var(--Grafite);
+    width: calc(100% - 60px);
+    max-width: 1200px;
+    margin: 60px auto;
+    background-color: var(--grafite);
+    border: 1px solid var(--cinza-escuro);
     border-radius: 10px;
     overflow: hidden;
-    border: 1px solid #303030;
 }
 
-/* TÍTULO */
 
-.pedidos h1 {
-    padding: 22px 30px;
-    color: var(--Laranja);
-    background-color: #252525;
-    border-bottom: 2px solid var(--Laranja);
+/* TOPO E PESQUISA */
+
+.topo-pedidos {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    width: 100%;
+    padding: 20px 30px;
+    background: linear-gradient(
+        145deg,
+        var(--grafite-claro),
+        var(--grafite)
+    );
+    border-bottom: 2px solid var(--laranja);
 }
+
+.topo-pedidos h1 {
+    margin: 0;
+    padding: 10px 0;
+    color: var(--laranja);
+    font-size: var(--fonte-titulo);
+    font-weight: normal;
+    background: transparent;
+    border: none;
+    white-space: nowrap;
+}
+
+
+/* BARRA DE PESQUISA */
+
+.pesquisa-pedidos {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 350px;
+    max-width: 100%;
+    height: 48px;
+    padding: 0 15px;
+    background-color: var(--preto-suave);
+    border: 1px solid var(--cinza-escuro);
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.pesquisa-pedidos:focus-within {
+    border-color: var(--laranja);
+    box-shadow: 0 0 0 3px var(--laranja-transparente);
+}
+
+.pesquisa-pedidos input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--branco);
+    font-size: var(--fonte-input);
+}
+
+.pesquisa-pedidos input::placeholder {
+    color: var(--cinza-medio);
+}
+
+.pesquisa-pedidos span {
+    flex-shrink: 0;
+    color: var(--laranja);
+    font-size: var(--fonte-icone);
+}
+
 
 /* CADA PEDIDO */
 
 .pedido {
-    background-color: #252525;
-    border-bottom: 1px solid var(--Cinza-Escuro);
+    display: block;
+    background: linear-gradient(
+        145deg,
+        var(--grafite-claro),
+        var(--grafite)
+    );
+    border-bottom: 1px solid var(--cinza-escuro);
+    border-left: 3px solid transparent;
+    transition:
+        background 0.3s ease,
+        border-left-color 0.3s ease;
 }
 
 .pedido:last-child {
     border-bottom: none;
 }
 
+
 /* NÚMERO DO PEDIDO */
 
 .pedido h2 {
-    font-size: 20px;
+    margin: 0;
     padding: 20px 30px 8px;
-    color: var(--Branco);
+    color: var(--branco);
+    font-size: var(--fonte-titulo-pedido);
+    overflow-wrap: anywhere;
 }
+
 
 /* DESCRIÇÃO */
 
 .pedido p {
-    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-height: 45px;
+    margin: 0;
     padding: 0 30px 20px;
-    color: var(--Cinza-Claro);
-    font-size: 16px;
-    min-height: 35px;
+    color: var(--cinza-claro);
+    font-size: var(--fonte-p);
 }
+
 
 /* STATUS */
 
 .pendente,
 .andamento,
 .entregue {
-    position: absolute;
-    right: 30px;
-    top: -5px;
-
-    padding: 8px 15px;
-
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-left: auto;
+    padding: 9px 15px;
     border-radius: 20px;
-
-    font-size: 12px;
+    font-size: var(--fonte-status);
     font-weight: bold;
+    white-space: nowrap;
 }
+
 
 /* PENDENTE */
 
 .pendente {
     background: linear-gradient(
         135deg,
-        #b41616,
-        #690c0c
+        var(--status-pendente),
+        var(--status-pendente-escuro)
     ) !important;
-    color: var(--Branco) !important;
+    color: var(--branco) !important;
 }
 
-/* Entregue */
+
+/* ENTREGUE */
 
 .entregue {
     background: linear-gradient(
         135deg,
-        #44774b,
-        #27452D
+        var(--status-concluido),
+        var(--status-concluido-escuro)
     ) !important;
-    color: var(--Branco) !important;
+    color: var(--branco) !important;
 }
 
-/* Em andamento */
+
+/* EM ANDAMENTO */
 
 .andamento {
     background: linear-gradient(
         135deg,
-        #ee550f,
-        #a83c0a
+        var(--status-andamento),
+        var(--status-andamento-escuro)
     ) !important;
-    color: var(--Branco) !important;
+    color: var(--branco) !important;
 }
 
 
 /* EFEITO AO PASSAR O MOUSE */
 
 .pedido:hover {
-    background-color: #2B2B2B;
+    background: linear-gradient(
+        145deg,
+        var(--grafite-escuro),
+        var(--grafite-medio)
+    );
+    border-left-color: var(--laranja);
 }
 
 .pedido:hover h2 {
-    color: var(--Laranja);
+    color: var(--laranja);
 }
 
-/* CELULAR */
+
+/* TABLETS */
+
+@media (min-width: 601px) and (max-width: 900px) {
+
+    :root {
+        --fonte-logo: 28px;
+        --fonte-texto-apoio: 13px;
+        --fonte-titulo: 28px;
+    }
+
+    /* CABEÇALHO */
+
+    .navbar .container {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        padding: 12px 20px;
+    }
+
+    .logo {
+        flex: 1;
+        min-width: 0;
+        gap: 5px;
+    }
+
+    .container img {
+        width: 75px;
+        height: 75px;
+        flex-shrink: 0;
+    }
+
+    .logo h1 {
+        white-space: nowrap;
+    }
+
+    .logo p {
+        white-space: nowrap;
+    }
+
+    .navbar .container button {
+        flex-shrink: 0;
+        padding: 12px 16px;
+    }
+
+    .navbar .container button a {
+        white-space: nowrap;
+        font-size: 14px;
+    }
+
+
+    /* ÁREA DOS PEDIDOS */
+
+    .topo-pedidos {
+        gap: 15px;
+        padding: 20px 25px;
+    }
+
+    .pesquisa-pedidos {
+        width: 300px;
+    }
+}
+
+
+/* CELULARES */
 
 @media (max-width: 600px) {
 
-    .pedidos {
-        margin: 10px;
-        width: auto;
+    :root {
+        --fonte-logo: 27px;
+        --fonte-texto-apoio: 12px;
+        --fonte-titulo: 27px;
+        --fonte-titulo-pedido: 18px;
+        --fonte-p: 14px;
+        --fonte-input: 14px;
+        --fonte-status: 11px;
+        --fonte-botao: 12px;
     }
 
-    .pedidos > h1 {
-        font-size: 21px;
+
+    /* CABEÇALHO */
+
+    .container {
+        padding: 10px 20px;
+    }
+
+    .logo {
+        gap: 5px;
+    }
+
+    .container img {
+        width: 60px;
+        height: 60px;
+    }
+
+
+    /* BOTÃO VOLTAR */
+
+    .navbar .container button {
+        padding: 10px 13px;
+    }
+
+
+    /* ÁREA DOS PEDIDOS */
+
+    .pedidos {
+        width: calc(100% - 40px);
+        margin: 40px auto 60px;
+        border-radius: 10px;
+    }
+
+
+    /* TOPO */
+
+    .topo-pedidos {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
         padding: 20px;
     }
 
+    .topo-pedidos h1 {
+        padding: 0;
+        white-space: normal;
+    }
+
+
+    /* PESQUISA */
+
+    .pesquisa-pedidos {
+        width: 100%;
+        height: 50px;
+    }
+
+
+    /* PEDIDOS */
+
     .pedido h2 {
-        font-size: 18px;
         padding: 18px 20px 8px;
     }
 
     .pedido p {
-        padding: 0 20px 18px;
-        font-size: 14px;
-        padding-right: 130px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 10px;
+        padding: 5px 20px 18px;
     }
 
-    .status {
-        right: 20px;
-        top: -5px;
-        padding: 7px 10px;
-        font-size: 11px;
+
+    /* DESCRIÇÃO DO SERVIÇO */
+
+    .pedido p > span:first-child {
+        min-width: 0;
     }
 
+
+    /* STATUS */
+
+    .pendente,
+    .andamento,
+    .entregue {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: auto;
+        flex-shrink: 0;
+        padding: 8px 12px;
+        white-space: nowrap;
+    }
+}
+
+
+/* CELULARES PEQUENOS */
+
+@media (max-width: 380px) {
+
+    :root {
+        --fonte-logo: 20px;
+        --fonte-texto-apoio: 11px;
+        --fonte-titulo: 23px;
+        --fonte-titulo-pedido: 16px;
+        --fonte-p: 12px;
+        --fonte-status: 10px;
+    }
+
+    .container {
+        padding: 10px;
+    }
+
+    .container img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .navbar .container button {
+        padding: 9px 10px;
+    }
+
+    .pedidos {
+        width: calc(100% - 24px);
+    }
+
+    .topo-pedidos {
+        padding: 15px;
+    }
+
+    .pedido p {
+        gap: 6px;
+    }
+
+    .pendente,
+    .andamento,
+    .entregue {
+        padding: 7px 9px;
+    }
 }

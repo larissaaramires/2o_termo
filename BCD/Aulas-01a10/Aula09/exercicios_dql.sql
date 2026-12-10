@@ -133,20 +133,62 @@ WHERE P.id_pedido IS NULL;
 
 -- 21. Informe quantos pedidos FINALIZADOS cada cliente realizou e quanto
 --     cada cliente gastou. Ordene do maior gasto para o menor.
+SELECT C.nome AS cliente, COUNT(P.id_pedido) AS qtd_pedidos, SUM(P.valor_total) AS total_gasto
+FROM cliente AS C
+INNER JOIN pedido AS P
+    ON C.id_cliente = P.id_cliente
+WHERE P.status_pedido = 'FINALIZADO'
+GROUP BY C.id_cliente, C.nome
+ORDER BY total_gasto DESC;
 
 -- 22. Mostre a quantidade de produtos e o preço médio de cada categoria.
-
+SELECT C.nome AS categoria, COUNT(P.id_produto) AS qtd_produtos, ROUND(AVG(P.preco), 2) AS preco_medio
+FROM categoria AS C
+INNER JOIN produto AS P
+    ON C.id_categoria = P.id_categoria
+GROUP BY C.id_categoria, C.nome
+ORDER BY C.nome;
 
 -- 23. Descubra quais produtos possuem preço superior ao preço médio geral.
-
+SELECT nome, preco
+FROM produto
+WHERE preco > (
+    SELECT AVG(preco)
+    FROM produto
+)
+ORDER BY preco DESC;
 
 -- 24. Classifique os produtos como Econômico, Intermediário ou Premium.
 --     Defina e informe suas faixas de preço.
+--     Faixas definidas:
+--     Econômico: até R$ 10,00.
+--     Intermediário: acima de R$ 10,00 até R$ 20,00.
+--     Premium: acima de R$ 20,00.
 
+SELECT
+    nome,
+    preco,
+    CASE
+        WHEN preco <= 10.00 THEN 'Econômico'
+        WHEN preco <= 20.00 THEN 'Intermediário'
+        ELSE 'Premium'
+    END AS classificacao
+FROM produto
+ORDER BY preco ASC;
 
 -- 25. CONSULTA AUTORAL
 -- Pergunta de negócio:
---
+-- Quais são os produtos mais vendidos do SmartCoffee?
+
 -- Por que essa informação é útil?
---
+-- Essa informação permite identificar os produtos mais procurados pelos clientes, ajudando a empresa a organizar seu estoque, planejar compras e desenvolver estratégias de vendas.
+
 -- Consulta:
+SELECT
+    P.nome AS produto,
+    SUM(IP.quantidade) AS quantidade_vendida
+FROM produto AS P
+INNER JOIN item_pedido AS IP
+    ON P.id_produto = IP.id_produto
+GROUP BY P.id_produto, P.nome
+ORDER BY quantidade_vendida DESC;

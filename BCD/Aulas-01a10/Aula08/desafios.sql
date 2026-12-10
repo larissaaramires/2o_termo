@@ -39,8 +39,10 @@ INSERT INTO pedido (data_pedido, status_pedido, valor_total, id_cliente) VALUES
 --    e insira pelo menos dois itens nesse pedido.
 SET @pedido_atividade = LAST_INSERT_ID();
 
+
+SELECT * FROM produto;
 INSERT INTO item_pedido (id_pedido, id_produto, quantidade, preco_unitario) VALUES
-(@pedido_atividade, 68, 1, 18.00), (@pedido_atividade, 66, 1, 6.00), (@pedido_atividade, 65, 1, 20.00);
+(@pedido_atividade, 12, 1, 18.00), (@pedido_atividade, 10, 1, 6.00), (@pedido_atividade, 9, 1, 20.00);
 
 -- PARTE B - UPDATE
 
@@ -146,15 +148,92 @@ SELECT * FROM cliente;
 
 -- 23. Faça uma consulta com JOIN comprovando que os registros existem
 --     enquanto a transação está aberta.
-
+SELECT
+    cliente.nome AS cliente,
+    cliente.email,
+    pedido.id_pedido,
+    pedido.status_pedido,
+    pedido.valor_total
+FROM cliente
+INNER JOIN pedido
+    ON cliente.id_cliente = pedido.id_cliente
+WHERE cliente.email = 'vitoria@email.com';
 
 -- 24. Execute ROLLBACK e depois use SELECT para provar que o cadastro foi desfeito.
+ROLLBACK;
 
+-- Verificando se o cliente foi removido
+SELECT * FROM cliente
+WHERE email = 'vitoria@email.com';
+
+-- Verificando se o pedido foi removido
+SELECT * FROM pedido
+WHERE id_cliente = 23;
 
 -- 25. Repita o processo com novos dados e finalize usando COMMIT.
 --     Depois consulte os registros persistidos.
+START TRANSACTION;
 
+-- Cadastrando um novo cliente
+INSERT INTO cliente (nome, email, telefone, cidade, ativo) VALUES
+('Gabriel Oliveira', 'gabriel.oliveira@gmail.com', '19987654321', 'Limeira', TRUE);
+
+-- Cadastrando um pedido para o cliente
+INSERT INTO pedido (data_pedido, status_pedido, valor_total, id_cliente) VALUES
+(NOW(), 'ABERTO', 38.00, LAST_INSERT_ID());
+
+-- Guardando o ID do pedido
+SET @pedido_commit = LAST_INSERT_ID();
+
+-- Cadastrando dois itens no pedido
+SELECT * FROM produto;
+INSERT INTO item_pedido (id_pedido, id_produto, quantidade, preco_unitario) VALUES
+(@pedido_commit, 12, 1, 18.00),
+(@pedido_commit, 9, 1, 20.00);
+
+-- Confirmando as operações
+COMMIT;
+
+-- Consultando os registros persistidos
+SELECT
+    cliente.nome AS cliente,
+    cliente.email,
+    pedido.id_pedido,
+    pedido.status_pedido,
+    pedido.valor_total
+FROM cliente
+INNER JOIN pedido
+    ON cliente.id_cliente = pedido.id_cliente
+WHERE cliente.email = 'gabriel.oliveira@gmail.com';
+
+-- Consultando os itens do pedido
+SELECT
+    item_pedido.id_pedido,
+    produto.nome AS produto,
+    item_pedido.quantidade,
+    item_pedido.preco_unitario
+FROM item_pedido
+INNER JOIN produto
+    ON item_pedido.id_produto = produto.id_produto
+WHERE item_pedido.id_pedido = @pedido_commit;
 
 -- DESAFIO EXTRA
 -- 26. Escolha uma situação realista do SmartCoffee que exija INSERT + UPDATE
 --     ou UPDATE + DELETE lógico. Descreva a regra de negócio e implemente.
+-- Cadastro de um novo produto
+SELECT * FROM categoria;
+INSERT INTO produto (nome, preco, ativo, id_categoria) VALUES
+('Cappuccino de Avelã', 12.00, TRUE, 3);
+
+-- Atualizando o preço do produto
+UPDATE produto
+SET preco = 14.00
+WHERE nome = 'Cappuccino de Avelã';
+
+-- Consultando o produto atualizado
+SELECT * FROM produto
+WHERE nome = 'Cappuccino de Avelã';
+
+-- Regra de negócio: 
+-- Quando o SmartCoffee lança um novo produto, ele precisa ser cadastrado no sistema. 
+-- Caso o preço inicial seja definido incorretamente, ele poderá ser corrigido por meio de um UPDATE.

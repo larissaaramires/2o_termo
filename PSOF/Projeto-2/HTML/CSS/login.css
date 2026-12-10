@@ -1,3 +1,4 @@
+/* CONFIGURAÇÕES GERAIS */
 
 * {
     margin: 0;
@@ -6,81 +7,114 @@
     font-family: Arial, sans-serif;
 }
 
+/* VARIÁVEIS */
+
+:root {
+    /* FONTES */
+    --fonte-h1: 58px;
+    --fonte-h2: 75px;
+    --fonte-h3: 25px;
+    --fonte-h4: 20px;
+    --fonte-p: 20px;
+    --fonte-label: 15px;
+    --fonte-input: 15px;
+    --fonte-botao: 17px;
+    --fonte-seta: 20px;
+
+    /* CORES */
+    --branco: #FFFFFF;
+    --cinza-claro: #D9D9D9;
+    --cinza-escuro: #454545;
+    --cinza-medio: #808080;
+    --fundo-login: rgba(15, 15, 15, 0.9);
+    --grafite: #252525;
+    --laranja: #FF8000;
+    --laranja-avermelhado: #E64B00;
+    --laranja-vibrante: #F06A00;
+    --preto: #0B0B0B;
+
+    /* EFEITOS */
+    --sombra-laranja: rgba(240, 106, 0, 0.3);
+    --sombra-laranja-forte: rgba(240, 106, 0, 0.4);
+    --sombra-laranja-intensa: rgba(240, 106, 0, 0.6);
+}
+
+/* FUNDO */
+
 body {
     min-height: 100vh;
-    background: linear-gradient(120deg, #080808, #242424);
+    background: linear-gradient(
+        120deg,
+        var(--preto),
+        var(--grafite)
+    );
     display: flex;
     justify-content: center;
     align-items: center;
-    color: white;
+    color: var(--branco);
 }
 
-:root {
-    --Preto: #0B0B0B;
-    --Grafite: #252525;
-    --Cinza-Escuro: #454545;
-    --Cinza-Médio: #808080;
-    --Cinza-Claro: #D9D9D9;
-    --Branco-Gelo: #F5F5F5;
-    --Branco: #FFFFFF;
-    --Laranja: #FF8000;
-    --Laranja-Escuro: #D35400;
-    --Laranja-Muito-Escuro:#923a00;
-    --Laranja-Preto: #532201;
-    --Laranja-Avermelhado: #e64b00;
-}
+/* CONTAINER PRINCIPAL */
 
 .container {
-    width: 850px;
+    width: 1100px;
+    max-width: 90%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 70px;
+    gap: 60px;
 }
 
+/* BOAS-VINDAS */
+
 .boas-vindas {
-    width: 45%;
-    color: white;
+    width: 52%;
+    color: var(--branco);
 }
 
 .boas-vindas h1 {
-    font-size: 58px;
+    font-size: var(--fonte-h1);
     margin-bottom: 5px;
     font-weight: bold;
 }
 
 .boas-vindas h2 {
-    font-size: 75px;
+    font-size: 68px;
     line-height: 1.1;
     font-weight: bold;
+    white-space: nowrap;
 }
 
 .boas-vindas span {
-    color: #f06a00;
+    color: var(--laranja-vibrante);
 }
 
 .linha {
     width: 180px;
     height: 5px;
-    background: #f06a00;
+    background: var(--laranja-vibrante);
     margin: 25px 0;
     border-radius: 5px;
 }
 
 .boas-vindas p {
-    font-size: 20px;
-    color: #ccc;
+    font-size: var(--fonte-p);
+    color: var(--cinza-claro);
 }
+
+/* ÁREA DE LOGIN */
 
 .login {
     width: 390px;
     padding: 40px;
-    background: rgba(15, 15, 15, 0.9);
-    border: 2px solid #f06a00;
+    background: var(--fundo-login);
+    border: 2px solid var(--laranja-vibrante);
     border-radius: 25px;
-    box-shadow: 0 0 25px rgba(240, 106, 0, 0.4);
+    box-shadow: 0 0 25px var(--sombra-laranja-forte);
     text-align: center;
 }
+
+/* LOGO */
 
 .carro {
     width: 100%;
@@ -96,12 +130,16 @@ body {
     object-fit: contain;
 }
 
+/* TÍTULO */
+
 .login h2 {
-    font-size: 25px;
+    font-size: var(--fonte-h3);
     margin-bottom: 35px;
-    color: white;
+    color: var(--branco);
     font-weight: bold;
 }
+
+/* FORMULÁRIO */
 
 .login form {
     display: flex;
@@ -110,32 +148,34 @@ body {
 }
 
 .login label {
-    font-size: 15px;
+    font-size: var(--fonte-label);
     margin-bottom: 10px;
-    color: #ddd;
+    color: var(--cinza-claro);
 }
 
 .login input {
     width: 100%;
     padding: 15px;
     margin-bottom: 25px;
-    background: #222;
-    border: 1px solid #555;
+    background: var(--grafite);
+    border: 1px solid var(--cinza-escuro);
     border-radius: 12px;
-    color: white;
+    color: var(--branco);
     outline: none;
-    font-size: 15px;
+    font-size: var(--fonte-input);
     transition: 0.3s;
 }
 
 .login input:focus {
-    border-color: #f06a00;
-    box-shadow: 0 0 10px rgba(240, 106, 0, 0.3);
+    border-color: var(--laranja-vibrante);
+    box-shadow: 0 0 10px var(--sombra-laranja);
 }
 
 .login input::placeholder {
-    color: #888;
+    color: var(--cinza-medio);
 }
+
+/* BOTÃO */
 
 button {
     width: 100%;
@@ -145,33 +185,34 @@ button {
     border-radius: 30px;
     background: linear-gradient(
         90deg,
-        #ff8000,
-        #e64b00
+        var(--laranja),
+        var(--laranja-avermelhado)
     );
-    font-size: 17px;
+    font-size: var(--fonte-botao);
     font-weight: bold;
     cursor: pointer;
     transition: 0.3s;
 }
 
 button a {
-    color: white;
+    color: var(--branco);
     text-decoration: none;
 }
 
 button:hover {
     transform: scale(1.04);
-    box-shadow: 0 0 20px rgba(240, 106, 0, 0.6);
-    transform: scale(1.1);
-    box-shadow: 0px 0px 20px var(--Laranja-Avermelhado);
+    box-shadow: 0 0 20px var(--sombra-laranja-intensa);
 }
 
 button span {
     margin-left: 10px;
-    font-size: 20px;
+    font-size: var(--fonte-seta);
 }
 
+/* RESPONSIVIDADE */
+
 @media (max-width: 750px) {
+
     .container {
         width: 90%;
         flex-direction: column;
@@ -202,3 +243,72 @@ button span {
     }
 }
 
+/* RESPONSIVIDADE PARA TABLETS */
+
+@media (min-width: 751px) and (max-width: 1100px) {
+
+    body {
+        padding: 30px 0;
+    }
+
+    .container {
+        width: 94%;
+        max-width: 950px;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 25px;
+    }
+
+    .boas-vindas {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+    }
+
+    .boas-vindas h1 {
+        font-size: clamp(42px, 4.8vw, 52px);
+    }
+
+    .boas-vindas h2 {
+        font-size: clamp(48px, 5.5vw, 60px);
+        line-height: 1.1;
+        white-space: normal;
+    }
+
+    .boas-vindas p {
+        font-size: 19px;
+    }
+
+    .linha {
+        width: 180px;
+        margin: 22px 0;
+    }
+
+    .login {
+        width: 42%;
+        max-width: 380px;
+        min-width: 290px;
+        flex-shrink: 0;
+        padding: 30px 25px;
+    }
+
+    .login h2 {
+        font-size: 23px;
+        margin-bottom: 25px;
+    }
+
+    .carro img {
+        width: 150px;
+        height: 85px;
+    }
+
+    .login input {
+        padding: 12px;
+        margin-bottom: 20px;
+    }
+
+    button {
+        padding: 14px;
+    }
+}

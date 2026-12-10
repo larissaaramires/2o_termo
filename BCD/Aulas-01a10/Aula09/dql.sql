@@ -1,3 +1,4 @@
+-- Active: 1796825535067@@127.0.0.1@3308@smartcoffee_dml_larissa
 -- Aula 09 - DQL (DATA QUERY LANGUAGE) - Linguagem de consulta de dados 
 
 -- Ex 01: SELECT simples
@@ -171,13 +172,13 @@ SELECT cidade, COUNT(*) AS qnt_clientes FROM cliente GROUP BY cidade HAVING COUN
 
 ---------------------------------------------------------------------------
 -- Ex 17: resumo de uma consulta completa
-SELECT colunas
-FROM tabela
-WHERE condição
-GROUP BY agrupar_colunas
-HAVING condição_agrupar
-ORDER BY colunas
-LIMIT quantidade;
+-- SELECT colunas
+-- FROM tabela
+-- WHERE condição
+-- GROUP BY agrupar_colunas
+-- HAVING condição_agrupar
+-- ORDER BY colunas
+-- LIMIT quantidade;
 
 ---------------------------------------------------------------------------
 -- PARTE II - RELAÇÕES ENTRE ENTIDADES
