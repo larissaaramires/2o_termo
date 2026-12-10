@@ -1,92 +1,45 @@
-/* CONFIGURAÇÕES GERAIS */
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
 }
 
-
-/* VARIÁVEIS */
-
-:root {
-
-    /* FONTES */
-
-    --fonte-botao: 16px;
-    --fonte-icone: 20px;
-    --fonte-p: 24px;
-    --fonte-texto-apoio: 24px;
-    --fonte-titulo: 80px;
-
-
-    /* CORES */
-
-    --branco: #FFFFFF;
-    --branco-gelo: #F5F5F5;
-
-    --cinza-claro: #D9D9D9;
-    --cinza-escuro: #454545;
-    --cinza-medio: #808080;
-
-    --grafite: #252525;
-
-    --laranja: #FF8000;
-    --laranja-avermelhado: #E64B00;
-    --laranja-escuro: #D35400;
-    --laranja-muito-escuro: #923A00;
-    --laranja-preto: #532201;
-
-    --preto: #0B0B0B;
-
-    /* TRANSPARÊNCIAS */
-
-    --preto-transparente: rgba(11, 11, 11, 0.88);
-    --preto-transparente-medio: rgba(11, 11, 11, 0.65);
-    --preto-transparente-suave: rgba(11, 11, 11, 0.25);
-
-    /* EFEITOS */
-
-    --sombra-laranja: 0 0 20px var(--laranja-escuro);
-
-
-    /* RESPONSIVIDADE */
-
-    --fonte-titulo-tablet: 65px;
-
-    --fonte-p-celular: 18px;
-    --fonte-titulo-celular: clamp(42px, 10vw, 55px);
-
-    --fonte-p-celular-pequeno: 16px;
-    --fonte-titulo-celular-pequeno: 40px;
-}
-
-
-/* PÁGINA */
 
 body {
-    width: 100%;
-    min-height: 100vh;
     font-family: Arial, sans-serif;
+    width: 100%;
+    height: 100%;
 }
 
-
-/* CABEÇALHO */
+:root {
+    --Preto: #0B0B0B;
+    --Grafite: #252525;
+    --Cinza-Escuro: #454545;
+    --Cinza-Médio: #808080;
+    --Cinza-Claro: #D9D9D9;
+    --Branco-Gelo: #F5F5F5;
+    --Branco: #FFFFFF;
+    --Laranja: #FF8000;
+    --Laranja-Escuro: #D35400;
+    --Laranja-Muito-Escuro:#923a00;
+    --Laranja-Preto: #532201;
+    --Laranja-Avermelhado: #e64b00;
+}
 
 .cabecalho {
+    width: 100%;
+    height: 100vh;
     position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    width: 100%;
-    height: 100vh;
     padding-left: 5%;
-    color: var(--branco-gelo);
+    color: var(--Branco-Gelo);
 }
 
-
-/* IMAGEM DE FUNDO */
+.cabecalho span {
+    color: var(--Laranja-Escuro);
+}
 
 header img {
     position: absolute;
@@ -98,9 +51,6 @@ header img {
     z-index: -2;
 }
 
-
-/* SOBREPOSIÇÃO DA IMAGEM */
-
 header::before {
     content: "";
     position: absolute;
@@ -111,70 +61,58 @@ header::before {
     z-index: -1;
 }
 
-
-/* TÍTULO */
-
 header h1 {
+    font-size: 80px;
     margin-bottom: 35px;
-    font-size: var(--fonte-titulo);
 }
-
-.cabecalho h1 span {
-    color: var(--laranja-escuro);
-}
-
-
-/* TEXTOS */
 
 .cabecalho p {
     width: 350px;
-    font-size: var(--fonte-p);
+    font-size: 24px;
     line-height: 1.5;
     margin-bottom: 35px;
 }
 
-
-/* BOTÃO LOGIN */
-
 .login {
     width: 170px;
-    margin: 20px;
     padding: 12px 25px;
     background: linear-gradient(
         90deg,
-        var(--laranja),
-        var(--laranja-avermelhado)
+        var(--Laranja),
+        var(--Laranja-Avermelhado)
     );
-    border: 2px solid var(--preto);
+    border: 2px solid var(--Preto);
     border-radius: 25px;
-    font-size: var(--fonte-botao);
+    font-size: 16px;
     font-weight: bold;
     transition: 0.3s;
+    margin: 20px;    
 }
 
 .login a {
-    color: var(--branco-gelo);
+    color: var(--Branco-Gelo);
     text-decoration: none;
     font-weight: bold;
 }
 
 .login span {
     margin-left: 10px;
-    font-size: var(--fonte-icone);
-    color: var(--branco);
+    font-size: 20px;
+    color: white;
 }
 
-
-/* EFEITO DO BOTÃO */
-
 .login:hover {
-    border: 2px solid var(--laranja-escuro);
-    box-shadow: var(--sombra-laranja);
+    border: 2px solid var(--Laranja-Escuro);
+    transform: scale(1.1);
+    box-shadow: 0px 0px 20px var(--Laranja-Escuro);
     transform: translateY(-10px);
 }
 
 
-/* TABLETS */
+
+/* =========================
+   TABLETS
+========================= */
 
 @media (max-width: 900px) {
 
@@ -183,17 +121,103 @@ header h1 {
     }
 
     header h1 {
-        font-size: var(--fonte-titulo-tablet);
+        font-size: 65px;
     }
 
     .cabecalho p {
         width: 320px;
         font-size: 21px;
     }
+
+}
+
+/* =========================
+   CELULARES
+========================= */
+
+@media (max-width: 600px) {
+
+    .cabecalho {
+        width: 100%;
+        height: 100svh;
+        min-height: 600px;
+        padding: 0 30px;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    header img {
+        object-position: 65% center;
+    }
+
+    header::before {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+            90deg,
+            rgba(11, 11, 11, 0.90) 0%,
+            rgba(11, 11, 11, 0.65) 65%,
+            rgba(11, 11, 11, 0.30) 100%
+        );
+    }
+
+    header h1 {
+        font-size: clamp(43px, 10vw, 55px);
+        margin-bottom: 30px;
+    }
+
+    .cabecalho p {
+        width: 100%;
+        max-width: 330px;
+        font-size: 18px;
+        line-height: 1.6;
+        margin-bottom: 22px;
+    }
+
+    .login {
+        margin: 15px 0 0;
+        width: 155px;
+        padding: 13px 20px;
+    }
+
+}
+
+@media (max-width: 600px) {
+    header img {
+        object-fit: cover;
+        object-position: 65% center;
+    }
+
+    .cabecalho {
+        min-height: 100svh;
+        height: auto;
+    }
+}
+
+/* =========================
+   CELULARES PEQUENOS
+========================= */
+
+@media (max-width: 380px) {
+
+    .cabecalho {
+        padding: 0 22px;
+    }
+
+    header h1 {
+        font-size: 42px;
+    }
+
+    .cabecalho p {
+        font-size: 16px;
+    }
+
 }
 
 
-/* CELULARES */
+/* =========================
+   RESPONSIVIDADE - CELULAR
+========================= */
 
 @media (max-width: 600px) {
 
@@ -203,63 +227,42 @@ header h1 {
         min-height: 600px;
         padding: 0 25px;
         justify-content: center;
-        align-items: flex-start;
         overflow: hidden;
     }
-
-
-    /* IMAGEM */
 
     header img {
         object-fit: cover;
         object-position: 72% center;
     }
 
-
-    /* SOBREPOSIÇÃO */
-
     header::before {
         width: 100%;
         height: 100%;
         background: linear-gradient(
             90deg,
-            var(--preto-transparente) 0%,
-            var(--preto-transparente-medio) 55%,
-            var(--preto-transparente-suave) 100%
+            rgba(11, 11, 11, 0.88) 0%,
+            rgba(11, 11, 11, 0.65) 55%,
+            rgba(11, 11, 11, 0.25) 100%
         );
     }
 
-
-    /* TÍTULO */
-
     header h1 {
-        font-size: var(--fonte-titulo-celular);
+        font-size: clamp(42px, 10vw, 55px);
         margin-bottom: 25px;
     }
-
-
-    /* TEXTOS */
 
     .cabecalho p {
         width: 100%;
         max-width: 340px;
-        font-size: var(--fonte-p-celular);
+        font-size: 18px;
         line-height: 1.5;
         margin-bottom: 25px;
     }
 
-
-    /* BOTÃO */
-
     .login {
-        width: 155px;
         margin: 10px 0;
-        padding: 13px 20px;
     }
 }
-
-
-/* CELULARES PEQUENOS */
 
 @media (max-width: 380px) {
 
@@ -268,10 +271,10 @@ header h1 {
     }
 
     header h1 {
-        font-size: var(--fonte-titulo-celular-pequeno);
+        font-size: 40px;
     }
 
     .cabecalho p {
-        font-size: var(--fonte-p-celular-pequeno);
+        font-size: 16px;
     }
 }
