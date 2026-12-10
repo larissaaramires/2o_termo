@@ -1,13 +1,13 @@
 [
     {
         "id": 1,
-        "maquina": "Fresadora",
+        "nome": "Fresadora",
         "setor": "Ferramentaria",
         "status": "em manutencao"
     },
     {
         "id": 2,
-        "maquina": "Torno",
+        "nome": "Torno",
         "setor": "Usinagem",
         "status": "produzindo"
     }
