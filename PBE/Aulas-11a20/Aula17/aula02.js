@@ -1,9 +1,11 @@
+const busca = require('./aula01')
+
 function buscarPorId(maquinas, id) {
     const encontrada = maquinas.find((m) => m.id === id);
     return encontrada ?? null;
 }
 
-const lista = carregarDados();
+const lista = busca.carregarDados();
 
 const busca1 = buscarPorId(lista, 2);
 console.log("Busca ID 2:", busca1 ? busca1.nome : "Maquina nao encontrada.");

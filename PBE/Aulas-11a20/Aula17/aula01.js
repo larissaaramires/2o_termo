@@ -24,4 +24,6 @@ function carregarDados() {
 const dados = carregarDados();
 console.log("Maquinas carregadas com sucesso:", dados.length);
 
-module.exports
+module.exports = {
+    carregarDados
+}
