@@ -1,3 +1,4 @@
+-- Active: 1796750892416@@127.0.0.1@3306@garage_prime
 -- BANCO DE DADOS: GARAGE_PRIME
 
 DROP DATABASE IF EXISTS GARAGE_PRIME;
@@ -409,7 +410,7 @@ SHOW INDEX FROM SERVICOS;
 EXPLAIN
 SELECT NOME
 FROM CLIENTE
-WHERE NOME = 'Gabriela Lima'
+WHERE NOME = 'Gabriela Lima';
 
 
 -- 3. DQL E TCL
@@ -643,7 +644,7 @@ WHERE ID_PECA = 1;
 COMMIT;
 
 
--------------------------------------------------------------------------------
+-- ----------------------------------------------------------------------------
 SHOW TABLES;
 
 SELECT * FROM CLIENTE;
