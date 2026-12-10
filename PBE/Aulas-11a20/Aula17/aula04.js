@@ -11,3 +11,13 @@ function salvarMaquinas(maquinas) {
     console.log('Base de dados atualizada no disco com sucesso!');
 
 }
+
+// Dados para iniciar a gravação
+const dadosIniciais = [
+    {id: 1, nome: "Torno CNC", setor: "Usinagem", status: "operacional"},
+    {id: 2, nome: "Fresadora Ferramenteira", setor: "Usinagem", status: "manutencao"},
+    {id: 3, nome: "Prensa 50T", setor: "Estamparia", status: "operacional"}
+]
+
+// Chamar a função
+salvarMaquinas(dadosIniciais);

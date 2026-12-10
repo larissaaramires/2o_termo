@@ -6,7 +6,7 @@ function gerarRelatorioStatus(maquinas) {
     console.log(`Total de maquinas cadastradas: ${maquinas.length}`);
     
     // Aplicação de Filtro por status
-    const emManutencao = maquinas.filter((m) => m.status === "em manutencao");
+    const emManutencao = maquinas.filter((m) => m.status === "manutencao");
     console.log(`\nMaquinas em manutencao: ${emManutencao.length}`);
     emManutencao.forEach((m) => console.log(` - ID ${m.id}: ${m.nome}`));
 
