@@ -7,12 +7,13 @@ function gerarRelatorioStatus(maquinas) {
     
     // Aplicação de Filtro por status
     const emManutencao = maquinas.filter((m) => m.status === "em manutencao");
-    console.log(`Maquinas em manutencao: ${emManutencao.length}`);
+    console.log(`\nMaquinas em manutencao: ${emManutencao.length}`);
     emManutencao.forEach((m) => console.log(` - ID ${m.id}: ${m.nome}`));
 
     // Por setor
     const setorUsinagem = maquinas.filter((m) => m.setor === "Usinagem");
-    console.log(`Maquinas no setor de Usinagem: ${setorUsinagem.length}`);
+    console.log(`\nMaquinas no setor de Usinagem: ${setorUsinagem.length}`);
+    setorUsinagem.forEach((m) => console.log(` - ID ${m.id}: ${m.nome}`));
 }
 
 // Teste
