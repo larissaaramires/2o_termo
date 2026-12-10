@@ -21,3 +21,7 @@ const dadosIniciais = [
 
 // Chamar a função
 salvarMaquinas(dadosIniciais);
+
+module.exports = {
+    salvarMaquinas
+}
