@@ -22,11 +22,5 @@
     "nome": "Guilhotina Hidraulica",
     "setor": "Corte",
     "status": "operacional"
-  },
-  {
-    "id": 5,
-    "nome": "Guilhotina",
-    "setor": "Corte",
-    "status": "manutencao"
   }
 ]
