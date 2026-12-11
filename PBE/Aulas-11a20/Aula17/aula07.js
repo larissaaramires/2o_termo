@@ -27,22 +27,23 @@ function atualizarMaquina(id, dadosAtualizados) { // Essa função serve para at
     }
 
     // Trava:
-    if ('id' in dadosAtualizados && dadosAtualizados.id !== id) { // Nessa linha o código vai verificar se é possivel a atualização do ID
-        console.warn('[SEGURANCA] Tentativa de alterar o ID bloqueada. O ID original foi mantido.');
+    if ('id' in dadosAtualizados && dadosAtualizados.id !== id) { // Aqui o código impede que o id seja alterado
+        console.warn('[SEGURANCA] Tentativa de alterar o ID bloqueada. O ID original foi mantido.'); // Mostra uma mensagem
         delete dadosAtualizados.id; // Aqui o sistema exclui o comando que ele não pode concluir
     }
 
     // Mesclar dados atualizados com antigos
     maquinas[indice] = {
         ...maquinas[indice],
-        ...dadosAtualizados
+        ...dadosAtualizados  // ... é o if, pra não ter que ficar escrevendo
     };
 
-    salvarMaquinas(maquinas);
+    salvarMaquinas(maquinas); // Salvando
     console.log(`[SUCESSO] Maquina com ID ${id}, atualizada com sucesso!`), maquinas[indice];
-    return true;
+    return true; // Retorna como verdadeiro, realizando a atualização
 }
 
+// Testando
 console.log('--- Teste de atualizacao seguro ---')
 atualizarMaquina(3, {
     setor: "Estamparia",
